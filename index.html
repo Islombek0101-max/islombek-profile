@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a14">
+  <meta name="description" content="Islombek Xabibullayev — Jizzaxlik o‘quvchi, fazo ixlosmandi va IT hamda logistika yo‘nalishlariga qiziquvchi.">
+  <title>Islombek Xabibullayev — Shaxsiy sahifa</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f5ff;
+      --muted: #a4abc4;
+      --paper: #070a14;
+      --white: rgba(18, 23, 42, .76);
+      --green: #8b7bff;
+      --green-dark: #6355e8;
+      --lime: #c4b5fd;
+      --line: rgba(173, 181, 220, .16);
+      --orange: #a78bfa;
+      --shadow: 0 20px 70px rgba(0, 0, 0, .34);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 9%, rgba(49, 46, 129, .24), transparent 34rem),
+        radial-gradient(ellipse at 92% 43%, rgba(76, 29, 149, .15), transparent 32rem),
+        var(--paper);
+      color: var(--ink);
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 10, 20, .76);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: var(--green); color: white; font-size: 15px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: var(--muted); font-size: 13px; font-weight: 650; text-decoration: none; transition: color .25s ease; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta { padding: 11px 15px; border-radius: 10px; background: var(--green); color: white !important; }
+
+    .hero { position: relative; display: grid; min-height: min(820px, calc(100svh - 72px)); align-items: center; overflow: hidden; padding: 72px 0 64px; }
+    .hero::after { position: absolute; z-index: 0; top: 50%; left: 50%; width: min(900px, 100vw); height: 620px; border-radius: 50%; background: radial-gradient(ellipse, rgba(69,50,175,.22), rgba(76,29,149,0) 68%); content: ""; pointer-events: none; transform: translate(-50%, -50%); animation: glow 8s ease-in-out infinite alternate; }
+    #code-rain { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; opacity: .48; pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; justify-items: center; gap: 0; text-align: center; }
+    .hero-content { max-width: 930px; }
+    .identity-heading { max-width: none; min-height: 1.2em; margin: 22px 0 16px; font-size: clamp(42px, 9vw, 104px); line-height: 1.08; letter-spacing: -.075em; }
+    .identity-word { position: relative; display: inline-block; background: linear-gradient(105deg, #a5f3fc, #8b7bff 45%, #e9d5ff 70%, #a5f3fc); background-size: 240% 100%; background-clip: text; color: transparent; -webkit-background-clip: text; filter: drop-shadow(0 0 24px rgba(139,123,255,.24)); animation: name-reveal .9s cubic-bezier(.2,.8,.2,1) both, name-shine 6s ease-in-out 1s infinite; }
+    .identity-word::before, .identity-word::after { position: absolute; inset: 0; content: attr(data-text); opacity: 0; pointer-events: none; -webkit-text-fill-color: currentColor; }
+    .identity-word::before { color: #67e8f9; animation: name-glitch-cyan 7s steps(1,end) 1.4s infinite; }
+    .identity-word::after { color: #c084fc; animation: name-glitch-violet 7s steps(1,end) 1.4s infinite; }
+    .hero-meta { margin: 0; color: #d3d5ec; font-size: 14px; letter-spacing: .05em; }
+    .hero-copy { max-width: 650px; margin: 22px auto 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { width: 8px; height: 8px; border-radius: 99px; background: var(--orange); content: ""; }
+    h1 { max-width: 700px; margin: 18px 0 20px; font-size: clamp(42px, 6vw, 72px); line-height: .99; letter-spacing: -.065em; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 555px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .identity-word::before, .identity-word::after { background: none; -webkit-background-clip: initial; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 22px 0 68px; }
+    .stat { display: flex; align-items: center; gap: 14px; padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: rgba(20,25,45,.58); backdrop-filter: blur(16px); }
+    .stat-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(196,181,253,.14); border-radius: 13px; background: rgba(139,123,255,.13); font-size: 19px; }
+    .stat strong { display: block; font-size: 17px; letter-spacing: -.03em; }
+    .stat span:last-child { color: var(--muted); font-size: 12px; }
+
+    section { padding: 72px 0; }
+    .section-heading { max-width: 670px; margin-bottom: 31px; }
+    .section-heading h2 { margin: 11px 0 12px; font-size: clamp(30px, 4vw, 43px); letter-spacing: -.055em; }
+    .section-heading p { margin: 0; color: var(--muted); line-height: 1.75; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .about-copy { padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); backdrop-filter: blur(18px); line-height: 1.8; }
+    .about-copy p { margin: 0; color: var(--muted); }
+    .about-copy p + p { margin-top: 14px; }
+    .about-note { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; padding: 28px; border: 1px solid rgba(196,181,253,.2); border-radius: 18px; background: linear-gradient(135deg, rgba(99,91,255,.18), rgba(147,77,255,.09)); backdrop-filter: blur(18px); }
+    .about-note blockquote { margin: 0; font-size: 23px; font-weight: 750; line-height: 1.45; letter-spacing: -.04em; }
+    .about-note span { margin-top: 18px; color: #c4b5fd; font-size: 12px; font-weight: 700; }
+
+    .soft-section { border-block: 1px solid rgba(173,181,220,.08); background: linear-gradient(180deg, rgba(19,23,43,.38), rgba(9,12,24,.34)); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .info-card { padding: 23px; border: 1px solid var(--line); border-radius: 17px; background: rgba(19,24,44,.68); backdrop-filter: blur(16px); transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease; }
+    .info-card:hover { transform: translateY(-5px); border-color: rgba(167,139,250,.42); box-shadow: 0 18px 45px rgba(0,0,0,.24); }
+    .info-icon { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(196,181,253,.13); border-radius: 14px; background: rgba(139,123,255,.12); font-size: 21px; }
+    .info-card h3 { margin: 17px 0 8px; font-size: 17px; letter-spacing: -.03em; }
+    .info-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .achievement-card { border-top: 3px solid var(--green); }
+    .achievement-card .info-icon { background: rgba(147,77,255,.16); }
+    .score { display: inline-block; margin-top: 14px; color: var(--green); font-size: 12px; font-weight: 800; }
+    .goal-card { min-height: 196px; }
+
+    .skills-dashboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .skill-panel { padding: 25px; border: 1px solid rgba(61,205,202,.22); border-radius: 18px; background: linear-gradient(145deg, rgba(15,26,43,.88), rgba(13,17,32,.78)); box-shadow: 0 16px 42px rgba(0,0,0,.2); backdrop-filter: blur(18px); transition: transform .25s ease, border-color .25s ease; }
+    .skill-panel:hover { transform: translateY(-4px); border-color: rgba(61,205,202,.48); }
+    .skill-panel-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 20px; }
+    .skill-panel-icon { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(45,212,191,.12); border-radius: 14px; background: rgba(45,212,191,.1); color: #5eead4; font-size: 21px; }
+    .skill-panel-heading h3 { margin: 0 0 4px; font-size: 18px; letter-spacing: -.03em; }
+    .skill-panel-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .skill-list { display: grid; gap: 0; }
+    .skill-item { padding: 14px 0; border-top: 1px solid var(--line); }
+    .skill-item-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .skill-item strong { font-size: 13px; }
+    .skill-status { flex: 0 0 auto; padding: 5px 8px; border: 1px solid rgba(45,212,191,.18); border-radius: 999px; background: rgba(45,212,191,.08); color: #7cebd8; font-size: 10px; font-weight: 800; }
+    .skill-status.learning { border-color: rgba(167,139,250,.24); background: rgba(139,123,255,.1); color: #d2c7ff; }
+    .skill-item p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .skill-progress { margin: 4px 0 12px; }
+    .skill-progress-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: #c6cad9; font-size: 12px; }
+    .skill-progress-label strong { color: #eef2ff; font-size: 12px; }
+    .skill-progress-track { height: 8px; overflow: hidden; border-radius: 999px; background: #272a35; }
+    .skill-progress-fill { width: var(--progress); height: 100%; border-radius: inherit; background: linear-gradient(90deg, #22d3ee, #2ee6b8); box-shadow: 0 0 16px rgba(45,212,191,.34); transform-origin: left; animation: progress-reveal 1.2s cubic-bezier(.22,1,.36,1) both; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .space-feature { display: grid; grid-template-columns: .72fr 1.28fr; align-items: center; gap: 28px; margin-bottom: 18px; padding: 30px; overflow: hidden; border: 1px solid rgba(167,139,250,.28); border-radius: 21px; background: radial-gradient(circle at 15% 50%, rgba(99,91,255,.2), transparent 48%), rgba(16,20,39,.72); backdrop-filter: blur(18px); }
+    .space-art { display: grid; min-height: 190px; place-items: center; border: 1px solid rgba(196,181,253,.15); border-radius: 16px; background: radial-gradient(circle, rgba(139,123,255,.2), rgba(15,18,38,.22) 68%); }
+    .space-art span { font-size: 86px; filter: drop-shadow(0 0 28px rgba(167,139,250,.5)); animation: orbit-float 5s ease-in-out infinite; }
+    .space-copy h3 { margin: 12px 0 9px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.04em; }
+    .space-copy p { margin: 0; color: var(--muted); line-height: 1.8; }
+    .space-tag { display: inline-flex; padding: 7px 10px; border: 1px solid rgba(167,139,250,.26); border-radius: 999px; background: rgba(139,123,255,.1); color: #d7ceff; font-size: 11px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    .fact-refresh { margin-top: 18px; padding: 10px 13px; border: 1px solid rgba(167,139,250,.3); border-radius: 10px; background: rgba(139,123,255,.1); color: #e5e1ff; cursor: pointer; font-size: 12px; font-weight: 750; transition: background .2s ease, transform .2s ease; }
+    .fact-refresh:hover { transform: translateY(-2px); background: rgba(139,123,255,.2); }
+    .experiment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .experiment-card { min-height: 210px; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 36px; border: 1px solid var(--line); border-radius: 20px; background: rgba(18,23,42,.76); backdrop-filter: blur(20px); box-shadow: var(--shadow); }
+
+    .contact { padding: 66px 0; }
+    .contact-motto { max-width: 760px; margin: 0 auto 28px; text-align: center; }
+    .contact-motto h2 { margin: 13px 0 0; background: linear-gradient(100deg, #f4f5ff, #c4b5fd 55%, #67e8f9); background-clip: text; color: transparent; -webkit-background-clip: text; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.05em; }
+    .contact-box h2 { margin: 10px 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.05em; }
+    .contact-box p { max-width: 550px; margin: 0; color: var(--muted); line-height: 1.7; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 9px; }
+    .contact-link { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 13px; border: 1px solid rgba(167,139,250,.26); border-radius: 10px; background: rgba(139,123,255,.08); color: #d7ceff; font-size: 12px; font-weight: 750; text-decoration: none; transition: transform .22s ease, background .22s ease, border-color .22s ease; }
+    .contact-link:hover { transform: translateY(-3px); border-color: rgba(167,139,250,.55); background: rgba(139,123,255,.18); }
+    footer { padding: 20px 0 28px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    @keyframes float-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes orbit-float { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+    @keyframes glow { from { transform: scale(.92); opacity: .65; } to { transform: scale(1.08); opacity: 1; } }
+    @keyframes name-reveal { from { opacity: 0; transform: translateY(22px) scale(.96); filter: blur(12px); } to { opacity: 1; transform: translateY(0) scale(1); filter: drop-shadow(0 0 24px rgba(139,123,255,.24)); } }
+    @keyframes name-shine { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes name-glitch-cyan { 0%, 91%, 95%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(0 100% 0 0); } 92% { opacity: .8; transform: translate(5px,-2px); clip-path: inset(14% 0 68% 0); } 93% { opacity: .55; transform: translate(-3px,1px); clip-path: inset(55% 0 28% 0); } 94% { opacity: .7; transform: translate(3px,0); clip-path: inset(82% 0 7% 0); } }
+    @keyframes name-glitch-violet { 0%, 91%, 95%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(0 100% 0 0); } 92% { opacity: .65; transform: translate(-4px,2px); clip-path: inset(62% 0 19% 0); } 93% { opacity: .8; transform: translate(3px,-1px); clip-path: inset(9% 0 76% 0); } 94% { opacity: .5; transform: translate(-2px,0); clip-path: inset(40% 0 46% 0); } }
+    @keyframes progress-reveal { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .hero-content { animation: float-in .7s ease both; }
+    .stat, .info-card, .space-feature { animation: float-in .65s ease both; }
+    .cards .info-card:nth-child(2), .experiment-grid .info-card:nth-child(2) { animation-delay: .08s; }
+    .cards .info-card:nth-child(3), .experiment-grid .info-card:nth-child(3) { animation-delay: .16s; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 30px, 560px); }
+      .nav { min-height: 64px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 12px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { min-height: calc(100svh - 64px); padding: 55px 0 48px; }
+      .hero-grid, .about-grid, .space-feature { grid-template-columns: 1fr; gap: 22px; }
+      .identity-heading { font-size: clamp(30px, 9vw, 66px); }
+      .stats { grid-template-columns: 1fr; gap: 9px; padding-bottom: 42px; }
+      .stat { padding: 13px; }
+      section { padding: 53px 0; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .skills-dashboard { grid-template-columns: 1fr; }
+      .experiment-grid { grid-template-columns: 1fr 1fr; }
+      .space-art { min-height: 140px; }
+      .space-art span { font-size: 68px; }
+      .space-feature { padding: 22px; }
+      .contact-box { align-items: flex-start; flex-direction: column; padding: 27px; }
+    }
+    @media (max-width: 460px) {
+      .cards { grid-template-columns: 1fr; }
+      .experiment-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Asosiy navigatsiya">
+      <a class="brand" href="#bosh-sahifa" aria-label="Bosh sahifaga qaytish">
+        <span class="brand-mark">IX</span>
+        <span>Islombek<span style="color:var(--green)">.</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#men-haqimda">Men haqimda</a>
+        <a href="#skills">Ko‘nikmalar</a>
+        <a href="#yutuqlar">Yutuqlar</a>
+        <a href="#qiziqishlar">Qiziqishlar</a>
+        <a href="#koinot">Koinot</a>
+        <a class="nav-cta" href="#aloqa">Bog‘lanish ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="bosh-sahifa">
+      <canvas id="code-rain" aria-hidden="true"></canvas>
+      <div class="hero-grid wrap">
+        <div class="hero-content">
+          <span class="eyebrow">Shaxsiy sahifam · Jizzax, O‘zbekiston</span>
+          <h1 class="identity-heading" aria-label="Islombek Xabibullayev">
+            <span class="identity-word" id="identity-word" data-text="I.Xabibullayev" aria-hidden="true">I.Xabibullayev</span>
+            <span class="sr-only">Islombek Xabibullayev</span>
+          </h1>
+          <p class="hero-meta">17 yosh <span aria-hidden="true">·</span> 11-sinf o‘quvchisi</p>
+          <p class="hero-copy">Yangi bilimlar, katta maqsadlar va doimiy rivojlanishga intilaman. Hozir 11-sinfda o‘qiyman, kelajakda IT va logistika sohalarida o‘z yo‘limni yaratmoqchiman.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats wrap" aria-label="Qisqacha">
+      <div class="stat"><span class="stat-icon" aria-hidden="true">🎓</span><div><strong>11-sinf</strong><span>Hozirgi bosqichim</span></div></div>
+      <div class="stat"><span class="stat-icon" aria-hidden="true">🌍</span><div><strong>B2 · IELTS 6.5</strong><span>Ingliz tili natijalarim</span></div></div>
+      <div class="stat"><span class="stat-icon" aria-hidden="true">🚀</span><div><strong>IT + logistika</strong><span>Kelajakdagi yo‘nalishim</span></div></div>
+    </div>
+
+    <section id="men-haqimda">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Men haqimda</span>
+          <h2>Qiziqishdan maqsad sari.</h2>
+          <p>O‘rganish, izlanish va yangi tajribalar orttirish — har kungi rivojlanishimning bir qismi.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>Men <strong>Islombek Xabibullayev</strong>, Jizzax viloyatida yashayman. 17 yoshdaman va hozir 11-sinfda tahsil olyapman.</p>
+            <p>Ingliz tilini o‘rganish orqali dunyoqarashimni kengaytirishga harakat qilaman. Fazo sirlariga qiziqishim yangi savollar berishga, maqsadlarim esa kelajakni rejalashga undaydi.</p>
+          </div>
+          <div class="about-note">
+            <blockquote>“Har bir katta maqsad kichik, izchil qadamlardan boshlanadi.”</blockquote>
+            <span>MENING TAMOYILIM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="skills">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Skills dashboard</span>
+          <h2>O‘rganayotgan va egallagan ko‘nikmalarim.</h2>
+          <p>Til bo‘yicha erishgan natijalarim va hozir IT sohasida o‘rganayotgan yo‘nalishlarim bir joyda.</p>
+        </div>
+        <div class="skills-dashboard">
+          <article class="skill-panel">
+            <div class="skill-panel-heading">
+              <span class="skill-panel-icon" aria-hidden="true">🌐</span>
+              <div><h3>Ingliz tili</h3><p>Natijalar va davomiy rivojlanish</p></div>
+            </div>
+            <div class="skill-progress">
+              <div class="skill-progress-label"><span>Shaxsiy rivojlanish bahom</span><strong>90%</strong></div>
+              <div class="skill-progress-track" role="progressbar" aria-label="Ingliz tilini rivojlantirish bo‘yicha shaxsiy baho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><div class="skill-progress-fill" style="--progress: 90%"></div></div>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-item-top"><strong>CEFR darajasi</strong><span class="skill-status">B2</span></div>
+                <p>Mustaqil foydalanuvchi darajasi.</p>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-top"><strong>IELTS</strong><span class="skill-status">6.5</span></div>
+                <p>Imtihon natijam.</p>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-top"><strong>Til ko‘nikmalarini rivojlantirish</strong><span class="skill-status learning">Davom etmoqda</span></div>
+                <p>Ingliz tilimni yanada mukammallashtiryapman.</p>
+              </div>
+            </div>
+          </article>
+          <article class="skill-panel">
+            <div class="skill-panel-heading">
+              <span class="skill-panel-icon" aria-hidden="true">⌘</span>
+              <div><h3>IT va texnologiya</h3><p>Hozirgi o‘rganish yo‘nalishim</p></div>
+            </div>
+            <div class="skill-progress">
+              <div class="skill-progress-label"><span>Shaxsiy rivojlanish bahom</span><strong>15%</strong></div>
+              <div class="skill-progress-track" role="progressbar" aria-label="IT sohasini o‘rganish bo‘yicha shaxsiy baho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15"><div class="skill-progress-fill" style="--progress: 15%"></div></div>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-item-top"><strong>IT sohasi bilan tanishish</strong><span class="skill-status learning">O‘rganmoqdaman</span></div>
+                <p>Yangi bilimlarni bosqichma-bosqich o‘zlashtiryapman.</p>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-top"><strong>Raqamli ko‘nikmalar</strong><span class="skill-status learning">Rivojlantiryapman</span></div>
+                <p>Texnologiyalarni amalda qo‘llashni o‘rganish — keyingi qadamim.</p>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-top"><strong>Dasturlash</strong><span class="skill-status learning">Maqsad</span></div>
+                <p>Dasturlash asoslarini o‘rganib, kichik loyihalar yaratmoqchiman.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="yutuqlar">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Natijalarim</span>
+          <h2>Mehnat bilan erishilgan yutuqlar.</h2>
+          <p>Til o‘rganishdagi natijalarim — izlanish va muntazam mashq qilishga bo‘lgan intilishimning bir qismi.</p>
+        </div>
+        <div class="cards">
+          <article class="info-card achievement-card">
+            <div class="info-icon" aria-hidden="true">📘</div>
+            <h3>CEFR B2</h3>
+            <p>Ingliz tili bo‘yicha B2 daraja sertifikatiga egaman.</p>
+            <span class="score">MUSTAQIL FOYDALANUVCHI</span>
+          </article>
+          <article class="info-card achievement-card">
+            <div class="info-icon" aria-hidden="true">🗣️</div>
+            <h3>IELTS 6.5</h3>
+            <p>IELTS imtihonida 6.5 ball natijaga erishganman.</p>
+            <span class="score">IELTS NATIJASI</span>
+          </article>
+          <article class="info-card achievement-card">
+            <div class="info-icon" aria-hidden="true">🌱</div>
+            <h3>Doimiy o‘sish</h3>
+            <p>Yangi ko‘nikmalarni o‘rganib, oldimga qo‘ygan maqsadlar sari harakat qilaman.</p>
+            <span class="score">KEYINGI MARRA — OLDINDA</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="qiziqishlar">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Bo‘sh vaqtimda</span>
+          <h2>Meni ilhomlantiradigan narsalar.</h2>
+          <p>Turli qiziqishlarim dam olishimga ham, dunyoqarashimni boyitishga ham yordam beradi.</p>
+        </div>
+        <div class="cards">
+          <article class="info-card">
+            <div class="info-icon" aria-hidden="true">⚽</div>
+            <h3>Futbol o‘ynash</h3>
+            <p>Harakat, jamoaviylik va maydondagi zavq — futbol menga shularni beradi.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-icon" aria-hidden="true">🎧</div>
+            <h3>Musiqa tinglash</h3>
+            <p>Musiqa kayfiyatimni ko‘taradi va hordiq chiqarishimga yordam beradi.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-icon" aria-hidden="true">🪐</div>
+            <h3>Fazoni o‘rganish</h3>
+            <p>Sayyoralar, yulduzlar va koinot sirlarini bilishga qiziqaman.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="maqsadlar">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Oldimga qo‘ygan marralar</span>
+          <h2>Kelajakdagi maqsadlarim.</h2>
+          <p>Qiziqishlarimni amaliy bilim va mazmunli loyihalarga aylantirishni xohlayman.</p>
+        </div>
+        <div class="cards">
+          <article class="info-card goal-card">
+            <div class="info-icon" aria-hidden="true">🚚</div>
+            <h3>Logistika sohasini o‘rganish</h3>
+            <p>Logistika bo‘yicha chuqur bilim olib, sohada malakali mutaxassis bo‘lish.</p>
+          </article>
+          <article class="info-card goal-card">
+            <div class="info-icon" aria-hidden="true">🌿</div>
+            <h3>IT bilimlarimni rivojlantirish</h3>
+            <p>Yangi texnologiyalarni o‘rganib, bilimlarimni amaliy loyihalarda sinab ko‘rish.</p>
+          </article>
+          <article class="info-card goal-card">
+            <div class="info-icon" aria-hidden="true">📚</div>
+            <h3>Bilimimni kengaytirish</h3>
+            <p>Ingliz tilini rivojlantirib, yangi tajriba va imkoniyatlar sari intilish.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="koinot">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Koinot kundaligi</span>
+          <h2>Fazo — cheksiz kashfiyotlar olami.</h2>
+          <p>Har safar sahifaga kirganingizda yangi koinot faktini ko‘ring, keyin uyda sinab ko‘rish mumkin bo‘lgan sodda tajribalarni kashf eting.</p>
+        </div>
+        <article class="space-feature" aria-live="polite">
+          <div class="space-art" aria-hidden="true"><span id="space-emoji">🌌</span></div>
+          <div class="space-copy">
+            <span class="space-tag" id="space-category">Bugungi koinot fakti</span>
+            <h3 id="space-title">Koinotdan salom!</h3>
+            <p id="space-fact">Qiziqarli fakt hozir yuklanmoqda…</p>
+            <button class="fact-refresh" id="fact-refresh" type="button">Yana bir fakt ↻</button>
+          </div>
+        </article>
+        <div class="experiment-grid">
+          <article class="info-card experiment-card">
+            <div class="info-icon" aria-hidden="true">🌑</div>
+            <h3>Oy fazalarini kuzating</h3>
+            <p>Bir oy davomida Oyni har kuni bir vaqtda kuzatib, shaklini kalendarga chizing. Uning ko‘rinishi o‘zgaradi, ammo Oyning o‘zi yo‘qolib qolmaydi.</p>
+          </article>
+          <article class="info-card experiment-card">
+            <div class="info-icon" aria-hidden="true">☄️</div>
+            <h3>Kraterlar qanday paydo bo‘ladi?</h3>
+            <p>Patnisga un sepib, ustiga ozgina kakao kukuni qiling. Turli balandliklardan kichik yumshoq koptok tashlab, hosil bo‘lgan izlarni taqqoslang. Ko‘zga yaqin tashlamang.</p>
+          </article>
+          <article class="info-card experiment-card">
+            <div class="info-icon" aria-hidden="true">📏</div>
+            <h3>Quyosh tizimini masshtablang</h3>
+            <p>Quyoshni 10 sm lik doira deb tasavvur qiling va sayyoralarni masofasiga qarab joylashtiring. Ular bir-biridan naqadar uzoqda ekanini ko‘rasiz.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="aloqa">
+      <div class="wrap">
+        <div class="contact-motto">
+          <span class="eyebrow">Kelajak sari</span>
+          <h2>Har bir katta maqsad bilim va qat’iyatdan boshlanadi.</h2>
+        </div>
+        <div class="contact-box">
+          <div>
+            <span class="eyebrow">Aloqa</span>
+            <h2>Biror fikringiz bormi?</h2>
+            <p>Hamkorlik, savol yoki shunchaki suhbat uchun quyidagi tarmoqlarda bog‘lanishingiz mumkin.</p>
+          </div>
+          <div class="contact-links" aria-label="Bog‘lanish havolalari">
+            <a class="contact-link" href="https://www.instagram.com/i.xabibullayew/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profilimni ochish">◎ Instagram ↗</a>
+            <a class="contact-link" href="https://t.me/xabibullayev0101" target="_blank" rel="noopener noreferrer" aria-label="Telegramda menga yozish">➤ Telegram ↗</a>
+            <a class="contact-link" href="mailto:xabibullayevislom618@gmail.com" aria-label="Menga elektron pochta yuborish">✉ Email ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap"><span>© <span id="year"></span> Islombek Xabibullayev</span><span>Qiziqish bilan o‘rgan, maqsad bilan harakat qil.</span></div>
+  </footer>
+
+  <script>
+    const spaceFacts = [
+      { title: "Quyosh nuri — qadimiy xabar", text: "Quyosh nuri Yerga taxminan 8 daqiqada yetib keladi. Shu sabab maxsus himoyalangan asboblar bilan kuzatilgan Quyoshning ko‘rinishi ham bir necha daqiqa oldingi holatidir. Quyoshga oddiy ko‘z bilan qarash xavfli.", category: "Quyosh", emoji: "☀️" },
+      { title: "Venerada kun juda uzun", text: "Venera o‘z o‘qi atrofida shu qadar sekin aylanadiki, uning bir kuni sayyoraning Quyosh atrofida bir marta aylanishidan ham uzunroq.", category: "Sayyoralar", emoji: "🪐" },
+      { title: "Saturn suvda suzarmidi?", text: "Saturnning o‘rtacha zichligi suvnikidan past. Yetarlicha ulkan okean bo‘lganida, nazariy jihatdan suzishi mumkin edi — albatta, bunday okean amalda mavjud emas.", category: "Sayyoralar", emoji: "🪐" },
+      { title: "Oy har yili uzoqlashadi", text: "Oy Yerdan yiliga qariyb 3,8 santimetr uzoqlashmoqda. Bu masofa lazer bilan o‘lchanadi: Apollo missiyalari qoldirgan maxsus qaytargichlarga nur yuboriladi.", category: "Oy", emoji: "🌕" },
+      { title: "Yulduzlar rang-barang", text: "Yulduzning rangi uning sirt haroratidan darak beradi. Ko‘kimtir yulduzlar odatda qizg‘ish yulduzlarga qaraganda issiqroq bo‘ladi.", category: "Yulduzlar", emoji: "✨" },
+      { title: "Marsdagi eng ulkan vulqon", text: "Olympus Mons — Marsdagi ulkan so‘ngan vulqon. Uning balandligi qariyb 22 kilometr bo‘lib, Quyosh tizimidagi eng baland vulqonlardan biri hisoblanadi.", category: "Mars", emoji: "🔴" },
+      { title: "Kosmosda tovush tarqalmaydi", text: "Ochiq kosmosda tovush to‘lqinlarini uzatadigan havo yo‘q. Shu sababli astronavtlar bir-biri bilan radio aloqa orqali gaplashadi.", category: "Fazo", emoji: "🌌" },
+      { title: "Koinot kengayishda davom etadi", text: "Uzoq galaktikalar bizdan uzoqlashayotgandek ko‘rinadi, chunki koinotning o‘zi kengaymoqda. Buni astronomlar galaktikalardan kelayotgan yorug‘likni o‘rganib aniqlashadi.", category: "Galaktikalar", emoji: "🌠" }
+    ];
+
+    const factTitle = document.getElementById("space-title");
+    const factText = document.getElementById("space-fact");
+    const factCategory = document.getElementById("space-category");
+    const factEmoji = document.getElementById("space-emoji");
+    const refreshFactButton = document.getElementById("fact-refresh");
+    const storageKey = "islombek-last-space-fact";
+    let previousFact = "";
+
+    function showRandomFact() {
+      const availableFacts = spaceFacts.filter((fact) => fact.title !== previousFact);
+      const fact = availableFacts[Math.floor(Math.random() * availableFacts.length)];
+      previousFact = fact.title;
+      factTitle.textContent = fact.title;
+      factText.textContent = fact.text;
+      factCategory.textContent = fact.category;
+      factEmoji.textContent = fact.emoji;
+
+      try {
+        localStorage.setItem(storageKey, fact.title);
+      } catch (error) {
+        // The random fact still works when browser storage is unavailable.
+      }
+    }
+
+    try {
+      previousFact = localStorage.getItem(storageKey) || "";
+    } catch (error) {
+      // Each page load still selects a random fact if browser storage is unavailable.
+    }
+
+    refreshFactButton.addEventListener("click", showRandomFact);
+    showRandomFact();
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReducedMotion) {
+      const canvas = document.getElementById("code-rain");
+      const context = canvas.getContext("2d");
+      if (context) {
+        const glyphs = "01{}[]<>/\\*+-";
+        const fontSize = 16;
+        let canvasWidth = 0;
+        let canvasHeight = 0;
+        let drops = [];
+        let lastFrame = 0;
+
+        function resizeCodeRain() {
+          const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvasWidth = canvas.clientWidth;
+          canvasHeight = canvas.clientHeight;
+          canvas.width = Math.round(canvasWidth * pixelRatio);
+          canvas.height = Math.round(canvasHeight * pixelRatio);
+          context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+          const columns = Math.ceil(canvasWidth / fontSize);
+          drops = Array.from({ length: columns }, () => Math.random() * (canvasHeight / fontSize));
+        }
+
+        function drawCodeRain(timestamp) {
+          window.requestAnimationFrame(drawCodeRain);
+          if (document.hidden || timestamp - lastFrame < 70) return;
+          lastFrame = timestamp;
+
+          context.fillStyle = "rgba(7, 10, 20, .14)";
+          context.fillRect(0, 0, canvasWidth, canvasHeight);
+          context.font = "12px ui-monospace, Consolas, monospace";
+
+          drops.forEach((drop, index) => {
+            context.globalAlpha = .18 + Math.random() * .42;
+            context.fillStyle = index % 4 === 0 ? "#a78bfa" : "#b9bfd7";
+            context.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], index * fontSize, drop * fontSize);
+            drops[index] = drop * fontSize > canvasHeight && Math.random() > .975 ? 0 : drop + .55 + Math.random() * .8;
+          });
+          context.globalAlpha = 1;
+        }
+
+        resizeCodeRain();
+        window.addEventListener("resize", resizeCodeRain);
+        window.requestAnimationFrame(drawCodeRain);
+      }
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
