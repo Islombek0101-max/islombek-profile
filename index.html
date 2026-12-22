@@ -242,6 +242,339 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
+
+    :root {
+      --ink: #f7f3ff;
+      --muted: #a7a5c2;
+      --paper: #060713;
+      --white: rgba(15, 15, 34, .82);
+      --green: #ed72f7;
+      --green-dark: #be35e8;
+      --lime: #67e8f9;
+      --line: rgba(185, 112, 255, .2);
+      --orange: #e879f9;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .5);
+    }
+    html { scroll-padding-top: 82px; }
+    body {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse at 74% 8%, rgba(116, 34, 178, .2), transparent 34rem),
+        radial-gradient(ellipse at 2% 55%, rgba(29, 83, 163, .13), transparent 36rem),
+        linear-gradient(rgba(140, 92, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 92, 255, .035) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+      background-attachment: fixed;
+    }
+    .wrap { width: min(1160px, calc(100% - 48px)); }
+    .header {
+      border-bottom-color: rgba(197, 91, 255, .24);
+      background: rgba(5, 6, 18, .86);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .24);
+    }
+    .nav { min-height: 66px; }
+    .brand { letter-spacing: -.03em; }
+    .brand-mark {
+      border: 1px solid rgba(255, 255, 255, .32);
+      border-radius: 10px;
+      background: linear-gradient(145deg, #ed72f7, #7c3aed);
+      box-shadow: 0 0 18px rgba(217, 70, 239, .48);
+    }
+    .nav-links { gap: clamp(12px, 2vw, 24px); }
+    .nav-links a {
+      color: #b7b4d0;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: #f0abfc; text-shadow: 0 0 12px rgba(232, 121, 249, .7); }
+    .nav-cta {
+      padding: 10px 14px;
+      border: 1px solid rgba(240, 171, 252, .55);
+      background: linear-gradient(110deg, rgba(192, 38, 211, .94), rgba(124, 58, 237, .92));
+      box-shadow: 0 0 20px rgba(217, 70, 239, .24);
+    }
+    .language-toggle { border-color: rgba(192, 132, 252, .34); background: rgba(13, 12, 31, .9); }
+    .language-option[aria-pressed="true"] { background: linear-gradient(110deg, #d946ef, #7c3aed); }
+
+    .hero {
+      min-height: min(760px, calc(100svh - 66px));
+      overflow: hidden;
+      padding: 56px 0 50px;
+      isolation: isolate;
+    }
+    .hero::after {
+      z-index: -1;
+      top: 44%;
+      left: 70%;
+      width: min(800px, 82vw);
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(192, 38, 211, .2), rgba(76, 29, 149, 0) 69%);
+    }
+    #code-rain { opacity: .16; }
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(390px, .92fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 68px);
+    }
+    .hero-content { max-width: 650px; justify-self: start; text-align: left; }
+    .hero-content > .eyebrow { justify-content: flex-start; }
+    .hero-content > .eyebrow::before { box-shadow: 0 0 12px var(--orange); }
+    .identity-heading {
+      min-height: 1.28em;
+      margin: 20px 0 14px;
+      font-size: clamp(40px, 5.3vw, 72px);
+      line-height: 1.2;
+      letter-spacing: -.065em;
+    }
+    .identity-word {
+      background-image: linear-gradient(105deg, #f8f4ff 4%, #e879f9 43%, #a78bfa 72%, #67e8f9);
+      filter: drop-shadow(0 0 27px rgba(217, 70, 239, .32));
+    }
+    .hero-meta { color: #e1d7f0; font-size: 13px; text-transform: uppercase; }
+    .hero-copy { max-width: 570px; margin: 20px 0 0; color: #b7b5ca; font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .hero-button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 17px;
+      border: 1px solid rgba(197, 91, 255, .42);
+      border-radius: 7px;
+      color: #f8eeff;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .09em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .hero-button:hover { transform: translateY(-2px); border-color: #f0abfc; box-shadow: 0 0 25px rgba(217, 70, 239, .28); }
+    .hero-button.primary { background: linear-gradient(110deg, #d946ef, #9333ea 70%); box-shadow: 0 0 22px rgba(217, 70, 239, .24); }
+    .hero-button.secondary { background: rgba(12, 12, 30, .65); }
+    .hero-visual {
+      position: relative;
+      min-height: 545px;
+      border: 1px solid rgba(217, 70, 239, .25);
+      border-radius: 20px;
+      background: radial-gradient(ellipse at 52% 43%, rgba(103, 44, 153, .24), transparent 55%), linear-gradient(145deg, rgba(14, 12, 33, .82), rgba(5, 8, 24, .76));
+      box-shadow: inset 0 0 55px rgba(111, 44, 163, .11), 0 22px 65px rgba(0, 0, 0, .32);
+      isolation: isolate;
+    }
+    .hero-visual::before {
+      position: absolute;
+      z-index: -1;
+      inset: 12px;
+      border: 1px solid rgba(103, 232, 249, .1);
+      border-radius: 14px;
+      content: "";
+      pointer-events: none;
+    }
+    .hero-visual::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(168, 85, 247, .025) 6px);
+      content: "";
+      pointer-events: none;
+    }
+    .visual-grid {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image: linear-gradient(rgba(154, 96, 235, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(154, 96, 235, .07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse at center, black 8%, transparent 76%);
+      opacity: .55;
+    }
+    .visual-orbit { position: absolute; top: 50%; left: 50%; border: 1px solid rgba(232, 121, 249, .2); border-radius: 50%; transform: translate(-50%, -50%); }
+    .orbit-one { width: 82%; height: 70%; }
+    .orbit-two { width: 68%; height: 88%; border-color: rgba(103, 232, 249, .14); transform: translate(-50%, -50%) rotate(54deg); }
+    .hologram {
+      position: absolute;
+      right: 4%;
+      bottom: 1%;
+      width: 90%;
+      height: 98%;
+      overflow: visible;
+      filter: drop-shadow(0 0 18px rgba(217, 70, 239, .32));
+      animation: holo-hover 7s ease-in-out infinite;
+    }
+    .hero-hud {
+      position: absolute;
+      z-index: 1;
+      padding: 13px 15px;
+      border: 1px solid rgba(192, 132, 252, .42);
+      border-radius: 8px;
+      background: rgba(9, 8, 27, .88);
+      box-shadow: 0 0 22px rgba(168, 85, 247, .12), inset 0 0 20px rgba(124, 58, 237, .06);
+      backdrop-filter: blur(12px);
+    }
+    .hero-status { top: 13%; right: -16px; min-width: 158px; }
+    .hud-label { display: block; margin-bottom: 10px; color: #c4b5fd; font: 800 9px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .12em; }
+    .hero-status strong { display: flex; align-items: center; gap: 8px; color: #a5f3fc; font: 800 11px ui-monospace, Consolas, monospace; letter-spacing: .12em; }
+    .hero-status strong i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px #4ade80; }
+    .hero-skills { right: -16px; bottom: 19%; width: 195px; }
+    .hud-skill { display: grid; grid-template-columns: 1fr auto; gap: 7px; margin-top: 10px; color: #d7d2eb; font-size: 10px; }
+    .hud-skill b { color: #f0abfc; font: 800 10px ui-monospace, Consolas, monospace; }
+    .hud-skill i { grid-column: 1 / -1; height: 3px; border-radius: 9px; background: linear-gradient(90deg, #d946ef var(--signal), rgba(192, 132, 252, .16) var(--signal)); box-shadow: 0 0 9px rgba(217, 70, 239, .55); }
+    .motivation-card {
+      position: absolute;
+      z-index: 2;
+      bottom: 24px;
+      left: -34px;
+      width: min(330px, 84%);
+      max-width: none;
+      padding: 19px 21px;
+      border-color: rgba(232, 121, 249, .48);
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(18, 12, 39, .96), rgba(14, 12, 31, .92));
+      box-shadow: 0 0 28px rgba(217, 70, 239, .17), 0 18px 42px rgba(0, 0, 0, .38);
+      backdrop-filter: blur(16px);
+    }
+    .motivation-top { color: #f0abfc; font-size: 9px; letter-spacing: .14em; }
+    .motivation-card blockquote { min-height: 76px; margin: 12px 0; font-size: 16px; line-height: 1.5; }
+    .motivation-bottom { font: 10px ui-monospace, Consolas, monospace; }
+    .motivation-dot.active { background: #e879f9; box-shadow: 0 0 9px #e879f9; }
+
+    .stats { gap: 12px; padding: 18px 0 58px; }
+    .stat {
+      border-color: rgba(190, 53, 232, .25);
+      border-radius: 10px;
+      background: linear-gradient(130deg, rgba(20, 15, 42, .83), rgba(9, 12, 28, .82));
+      box-shadow: inset 0 1px rgba(255, 255, 255, .03);
+    }
+    .stat-icon { border-color: rgba(232, 121, 249, .25); border-radius: 10px; background: rgba(217, 70, 239, .1); }
+    .stat strong { color: #f6e8ff; }
+    section { position: relative; padding: 68px 0; }
+    section:not(.hero)::before {
+      position: absolute;
+      top: 0;
+      left: max(24px, calc((100% - 1160px) / 2));
+      width: min(160px, 22%);
+      height: 1px;
+      background: linear-gradient(90deg, #d946ef, transparent);
+      content: "";
+      opacity: .5;
+    }
+    .soft-section { border-block-color: rgba(197, 91, 255, .14); background: linear-gradient(90deg, rgba(16, 11, 34, .7), rgba(5, 7, 20, .58)); }
+    .section-heading { max-width: 760px; margin-bottom: 27px; }
+    .eyebrow { color: #f0abfc; font: 800 10px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .14em; }
+    .eyebrow::before { width: 6px; height: 6px; background: #e879f9; box-shadow: 0 0 10px #e879f9; }
+    .section-heading h2 {
+      margin: 10px 0 11px;
+      color: #f5f0ff;
+      font-size: clamp(25px, 3.2vw, 36px);
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+    .section-heading h2::after { display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: #e879f9; box-shadow: 0 0 12px #e879f9; content: ""; vertical-align: middle; }
+    .section-heading p { max-width: 620px; color: #a9a5c0; font-size: 14px; }
+    .about-copy, .about-note, .info-card, .skill-panel, .space-feature, .contact-box {
+      border-color: rgba(184, 93, 245, .26);
+      border-radius: 10px;
+      background-color: rgba(12, 12, 30, .86);
+      box-shadow: inset 0 1px rgba(255, 255, 255, .035), 0 18px 45px rgba(0, 0, 0, .2);
+    }
+    .about-copy, .about-note { position: relative; overflow: hidden; }
+    .about-copy::before, .about-note::before, .info-card::before, .skill-panel::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 46px;
+      height: 2px;
+      background: linear-gradient(90deg, #e879f9, transparent);
+      content: "";
+    }
+    .about-copy { line-height: 1.85; }
+    .about-note { border-color: rgba(232, 121, 249, .37); background: radial-gradient(circle at 90% 15%, rgba(147, 51, 234, .2), transparent 50%), rgba(14, 11, 33, .88); }
+    .about-note blockquote { font-size: clamp(20px, 2.4vw, 27px); }
+    .about-note span { color: #f0abfc; font: 800 10px ui-monospace, Consolas, monospace; letter-spacing: .12em; }
+    .cards { gap: 14px; }
+    .info-card { position: relative; overflow: hidden; padding: 21px; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .info-card:hover { transform: translateY(-5px); border-color: rgba(232, 121, 249, .62); box-shadow: 0 15px 38px rgba(121, 40, 185, .19); }
+    .info-icon { border-color: rgba(217, 70, 239, .32); border-radius: 10px; background: rgba(217, 70, 239, .1); color: #f0abfc; filter: drop-shadow(0 0 8px rgba(217, 70, 239, .35)); }
+    .info-card h3 { color: #f5edff; }
+    .info-card p, .about-copy p { color: #a9a5c0; }
+    .achievement-card { border-top: 1px solid rgba(232, 121, 249, .4); }
+    .achievement-card .info-icon { background: rgba(217, 70, 239, .12); }
+    .score { color: #67e8f9; font: 800 9px ui-monospace, Consolas, monospace; letter-spacing: .1em; }
+    .skill-panel {
+      position: relative;
+      border-color: rgba(168, 85, 247, .3);
+      background: linear-gradient(145deg, rgba(17, 13, 38, .94), rgba(8, 12, 28, .92));
+    }
+    .skill-panel:hover { border-color: rgba(232, 121, 249, .58); }
+    .skill-panel-icon { border-color: rgba(232, 121, 249, .3); background: rgba(217, 70, 239, .12); color: #f0abfc; }
+    .skill-status { border-color: rgba(103, 232, 249, .25); background: rgba(34, 211, 238, .08); color: #a5f3fc; }
+    .skill-status.learning { border-color: rgba(232, 121, 249, .3); background: rgba(217, 70, 239, .1); color: #f0abfc; }
+    .skill-progress-fill { background: linear-gradient(90deg, #d946ef, #8b5cf6 65%, #22d3ee); box-shadow: 0 0 14px rgba(217, 70, 239, .48); }
+    .skill-progress-track { background: rgba(150, 112, 194, .18); }
+    .skill-progress-label, .skill-item strong { color: #ded8ef; }
+    .space-feature { border-color: rgba(217, 70, 239, .36); background: radial-gradient(circle at 16% 50%, rgba(217, 70, 239, .13), transparent 48%), rgba(11, 12, 31, .88); }
+    .space-art { border-color: rgba(232, 121, 249, .24); background: radial-gradient(circle, rgba(217, 70, 239, .2), rgba(11, 12, 30, .3) 68%); }
+    .space-tag { border-color: rgba(232, 121, 249, .38); background: rgba(217, 70, 239, .1); color: #f0abfc; }
+    .fact-refresh { border-color: rgba(232, 121, 249, .4); border-radius: 7px; background: rgba(217, 70, 239, .12); }
+    .fact-refresh:hover { background: rgba(217, 70, 239, .22); }
+    .terminal-window { border-color: rgba(217, 70, 239, .38); border-radius: 10px; box-shadow: 0 20px 55px rgba(0, 0, 0, .36), 0 0 35px rgba(147, 51, 234, .08); }
+    .terminal-bar { border-bottom-color: rgba(192, 132, 252, .18); background: rgba(217, 70, 239, .035); }
+    .terminal-line.command, .terminal-form { color: #67e8f9; }
+    .terminal-line.system, .terminal-help code { color: #f0abfc; }
+    .contact-motto h2 { background-image: linear-gradient(100deg, #f7f3ff, #f0abfc 52%, #67e8f9); }
+    .contact-box { border-color: rgba(217, 70, 239, .32); background: radial-gradient(ellipse at 95% 30%, rgba(126, 34, 206, .16), transparent 42%), rgba(12, 12, 30, .9); }
+    .contact-slide { border-color: rgba(217, 70, 239, .38); border-radius: 9px; background: linear-gradient(130deg, rgba(217, 70, 239, .12), rgba(34, 211, 238, .055)); }
+    .contact-slide-icon { border-radius: 10px; background: rgba(217, 70, 239, .15); color: #f0abfc; }
+    .contact-slide-arrow, .contact-controls button:hover { color: #67e8f9; }
+    footer { border-top: 1px solid rgba(197, 91, 255, .16); background: rgba(4, 5, 15, .55); }
+    .footer-inner { min-height: 54px; align-items: center; }
+    @keyframes holo-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 600px); }
+      .hero { min-height: 0; padding: 48px 0 36px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero-content { justify-self: center; text-align: center; }
+      .hero-content > .eyebrow { justify-content: center; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { min-height: 470px; }
+      .hologram { right: 8%; width: 84%; height: 91%; }
+      .hero-status { top: 18px; right: 15px; }
+      .hero-skills { right: 14px; bottom: 120px; }
+      .motivation-card { bottom: 14px; left: 50%; width: min(340px, calc(100% - 28px)); transform: translateX(-50%); }
+      .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat { align-items: flex-start; flex-direction: column; gap: 9px; padding: 13px; }
+      section { padding: 56px 0; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: calc(100% - 28px); }
+      .nav { gap: 8px; }
+      .nav-links { gap: 7px; }
+      .nav-cta { padding: 8px 9px; font-size: 9px !important; }
+      .brand { font-size: 13px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .identity-heading { font-size: clamp(32px, 9.5vw, 45px); letter-spacing: -.07em; }
+      .hero-copy { font-size: 14px; }
+      .hero-visual { min-height: 410px; }
+      .hologram { right: 2%; width: 96%; height: 84%; }
+      .hero-status { top: 12px; right: 12px; min-width: 132px; padding: 10px 11px; }
+      .hero-skills { display: none; }
+      .motivation-card { bottom: 12px; padding: 14px 16px; }
+      .motivation-card blockquote { min-height: 62px; font-size: 14px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { align-items: center; flex-direction: row; }
+      .cards, .experiment-grid { grid-template-columns: 1fr; }
+      .skills-dashboard { grid-template-columns: 1fr; }
+      .about-grid, .space-feature { grid-template-columns: 1fr; }
+      .contact-box { padding: 22px; }
+      .hero-button { min-height: 42px; padding-inline: 13px; font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hologram { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -271,19 +604,73 @@
     <section class="hero" id="bosh-sahifa">
       <canvas id="code-rain" aria-hidden="true"></canvas>
       <div class="hero-grid wrap">
-        <aside class="motivation-card" aria-live="polite">
-          <div class="motivation-top"><span class="motivation-star" aria-hidden="true">✦</span><span data-i18n="motivation.label">Kunlik ilhom</span></div>
-          <blockquote id="motivation-text"></blockquote>
-          <div class="motivation-bottom"><span id="motivation-count">01 / 06</span><div class="motivation-dots" id="motivation-dots" aria-hidden="true"></div></div>
-        </aside>
         <div class="hero-content">
-          <span class="eyebrow" data-i18n="hero.eyebrow">Shaxsiy sahifam · Jizzax, O‘zbekiston</span>
+          <span class="eyebrow" data-i18n="hero.eyebrow">Creative learner · Jizzakh, Uzbekistan</span>
           <h1 class="identity-heading" aria-label="Islombek Xabibullayev">
             <span class="identity-word" id="identity-word" data-text="I.Xabibullayev" aria-hidden="true">I.Xabibullayev</span>
             <span class="sr-only">Islombek Xabibullayev</span>
           </h1>
           <p class="hero-meta"><span data-i18n="hero.age">17 yosh</span> <span aria-hidden="true">·</span> <span data-i18n="hero.grade">11-sinf o‘quvchisi</span></p>
           <p class="hero-copy" data-i18n="hero.copy">Yangi bilimlar, katta maqsadlar va doimiy rivojlanishga intilaman. Hozir 11-sinfda o‘qiyman, kelajakda IT va logistika sohalarida o‘z yo‘limni yaratmoqchiman.</p>
+          <div class="hero-actions">
+            <a class="hero-button primary" href="#skills" data-i18n="hero.explore">Ko‘nikmalarimni ko‘rish <span aria-hidden="true">↗</span></a>
+            <a class="hero-button secondary" href="#aloqa" data-i18n="hero.connect">Bog‘lanish</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="visual-orbit orbit-one" aria-hidden="true"></div>
+          <div class="visual-orbit orbit-two" aria-hidden="true"></div>
+          <svg class="hologram" viewBox="0 0 440 510" role="presentation" aria-hidden="true">
+            <defs>
+              <linearGradient id="holo-shell" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f0abfc"/>
+                <stop offset=".48" stop-color="#a855f7"/>
+                <stop offset="1" stop-color="#22d3ee"/>
+              </linearGradient>
+              <linearGradient id="holo-face" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#27234e"/>
+                <stop offset=".6" stop-color="#11152d"/>
+                <stop offset="1" stop-color="#070b18"/>
+              </linearGradient>
+              <radialGradient id="holo-light">
+                <stop stop-color="#e879f9" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="holo-glow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="7" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <circle cx="220" cy="236" r="165" fill="url(#holo-light)" opacity=".42"/>
+            <circle cx="220" cy="236" r="158" fill="none" stroke="url(#holo-shell)" stroke-opacity=".72" stroke-width="1.5" filter="url(#holo-glow)"/>
+            <ellipse cx="220" cy="236" rx="188" ry="55" transform="rotate(-28 220 236)" fill="none" stroke="#d946ef" stroke-opacity=".65" stroke-width="1.5"/>
+            <ellipse cx="220" cy="236" rx="187" ry="54" transform="rotate(32 220 236)" fill="none" stroke="#67e8f9" stroke-opacity=".32" stroke-width="1"/>
+            <path d="M95 465c11-70 48-110 104-128l18-44h39l22 44c55 17 90 58 102 128v13H95z" fill="url(#holo-face)" stroke="url(#holo-shell)" stroke-opacity=".7" stroke-width="2"/>
+            <path d="M152 210c-9-25-7-68 5-99 14-36 40-55 78-55 43 0 71 20 85 57 11 30 12 74 1 101-10 26-31 45-61 49-41 6-84-12-101-45-18-1-30-10-33-23-3-13 7-24 26-27z" fill="url(#holo-face)" stroke="url(#holo-shell)" stroke-opacity=".85" stroke-width="2"/>
+            <path d="M157 153c35-21 94-22 143-2l10 26c-51-13-105-12-159 3z" fill="#17172f" stroke="#e879f9" stroke-width="3" filter="url(#holo-glow)"/>
+            <path d="M175 168c19-7 39-9 58-8m19 0c13 0 27 3 40 7" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round"/>
+            <path d="M235 178l-9 39 15 7m-28 20c14 8 30 8 44 0" fill="none" stroke="#c084fc" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M127 331l44 21 48-25 43 25 50-21m-180 47 39 19 48-23 49 23 43-19m-203 42 40 18 47-23 50 23 42-18" fill="none" stroke="url(#holo-shell)" stroke-opacity=".52" stroke-width="1"/>
+            <path d="M126 465l18-84m171 84-17-84M220 345v120" fill="none" stroke="#d946ef" stroke-opacity=".5" stroke-width="1"/>
+            <circle cx="109" cy="236" r="3" fill="#67e8f9"/>
+            <circle cx="333" cy="193" r="3" fill="#f0abfc"/>
+            <circle cx="298" cy="311" r="2" fill="#67e8f9"/>
+          </svg>
+          <div class="hero-hud hero-status">
+            <span class="hud-label" data-i18n="hero.status">TIZIM HOLATI</span>
+            <strong><i></i><span data-i18n="hero.online">O‘RGANISHDA</span></strong>
+          </div>
+          <div class="hero-hud hero-skills">
+            <span class="hud-label" data-i18n="hero.signal">KO‘NIKMALAR SIGNALI</span>
+            <div class="hud-skill"><span data-i18n="skills.english">Ingliz tili</span><b>90%</b><i aria-hidden="true" style="--signal:90%"></i></div>
+            <div class="hud-skill"><span data-i18n="skills.it">IT va texnologiya</span><b>15%</b><i aria-hidden="true" style="--signal:15%"></i></div>
+          </div>
+          <aside class="motivation-card" aria-live="polite">
+            <div class="motivation-top"><span class="motivation-star" aria-hidden="true">✦</span><span data-i18n="motivation.label">Kunlik ilhom</span></div>
+            <blockquote id="motivation-text"></blockquote>
+            <div class="motivation-bottom"><span id="motivation-count">01 / 06</span><div class="motivation-dots" id="motivation-dots" aria-hidden="true"></div></div>
+          </aside>
         </div>
       </div>
     </section>
@@ -555,7 +942,7 @@
     const translations = {
       en: {
         "nav.label": "Main navigation", "nav.language": "Choose language", "nav.about": "About", "nav.skills": "Skills", "nav.achievements": "Achievements", "nav.interests": "Interests", "nav.space": "Space", "nav.terminal": "Terminal", "nav.contact": "Contact ↗",
-        "motivation.label": "Daily inspiration", "hero.eyebrow": "Personal portfolio · Jizzakh, Uzbekistan", "hero.age": "17 years old", "hero.grade": "11th-grade student", "hero.copy": "I am driven by new knowledge, big goals, and continuous growth. I am currently in 11th grade and hope to build my future in IT and logistics.",
+        "motivation.label": "Daily inspiration", "hero.eyebrow": "Creative learner · Jizzakh, Uzbekistan", "hero.age": "17 years old", "hero.grade": "11th-grade student", "hero.copy": "I am driven by new knowledge, big goals, and continuous growth. I am currently in 11th grade and hope to build my future in IT and logistics.", "hero.explore": "Explore my skills", "hero.connect": "Contact me", "hero.status": "SYSTEM STATUS", "hero.online": "LEARNING", "hero.signal": "SKILL SIGNAL",
         "stats.label": "At a glance", "stats.grade": "My current stage", "stats.english": "English achievements", "stats.directionValue": "IT + logistics", "stats.direction": "My future directions",
         "about.eyebrow": "About me", "about.title": "From curiosity to purpose.", "about.intro": "Learning, exploring, and gaining new experiences are part of my everyday growth.", "about.bio1": "I am Islombek Xabibullayev. I live in Jizzakh region, am 17 years old, and currently study in the 11th grade.", "about.bio2": "Learning English helps me broaden my perspective. My curiosity about space inspires new questions, while my goals encourage me to plan for the future.", "about.quote": "“Every big goal begins with small, consistent steps.”", "about.principle": "MY PRINCIPLE",
         "skills.eyebrow": "Skills dashboard", "skills.title": "What I am learning and have achieved.", "skills.intro": "My language achievements and the areas of IT I am currently learning, all in one place.", "skills.english": "English", "skills.englishIntro": "Achievements and continuous growth", "skills.selfRating": "My self-assessed progress", "skills.cefrText": "Upper-intermediate independent user.", "skills.ieltsText": "My IELTS exam result.", "skills.languageProgress": "Improving language skills", "skills.languageProgressText": "I am continuing to improve my English.", "skills.it": "IT and technology", "skills.currentLearning": "What I am learning now", "skills.itIntro": "Exploring the IT field", "skills.itIntroText": "I am building my knowledge step by step.", "skills.digital": "Digital skills", "skills.digitalText": "Learning to apply technology in practice is my next step.", "skills.coding": "Programming", "skills.codingText": "I want to learn programming fundamentals and build small projects.",
