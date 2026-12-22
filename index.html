@@ -64,7 +64,7 @@
     .hero-content { max-width: 760px; justify-self: end; text-align: right; }
     .hero-content > .eyebrow { justify-content: flex-end; }
     .identity-heading { max-width: none; min-height: 1.28em; margin: 22px 0 16px; font-size: clamp(42px, 7vw, 86px); line-height: 1.2; letter-spacing: -.075em; }
-    .identity-word { position: relative; display: inline-block; background: linear-gradient(105deg, #a5f3fc, #8b7bff 45%, #e9d5ff 70%, #a5f3fc); background-size: 240% 100%; background-clip: text; color: transparent; -webkit-background-clip: text; filter: drop-shadow(0 0 24px rgba(139,123,255,.24)); animation: name-reveal .9s cubic-bezier(.2,.8,.2,1) both, name-shine 6s ease-in-out 1s infinite; }
+    .identity-word { position: relative; display: inline-block; background: linear-gradient(105deg, #a5f3fc, #8b7bff 45%, #e9d5ff 70%, #a5f3fc); background-size: 240% 100%; background-clip: text; color: transparent; -webkit-background-clip: text; filter: drop-shadow(0 0 24px rgba(139,123,255,.24)); animation: name-shine 6s ease-in-out infinite; transition: opacity .22s ease, transform .22s ease, filter .22s ease; transform-origin: center bottom; } .identity-word.is-leaving { opacity: 0; transform: translateY(12px) rotateX(16deg); filter: blur(7px); } .identity-word.is-entering { animation: name-reveal .46s cubic-bezier(.2,.8,.2,1) both, name-shine 6s ease-in-out infinite; }
     .identity-word::before, .identity-word::after { position: absolute; inset: 0; content: attr(data-text); opacity: 0; pointer-events: none; -webkit-text-fill-color: currentColor; }
     .identity-word::before { color: #67e8f9; animation: name-glitch-cyan 7s steps(1,end) 1.4s infinite; }
     .identity-word::after { color: #c084fc; animation: name-glitch-violet 7s steps(1,end) 1.4s infinite; }
@@ -607,7 +607,7 @@
         <div class="hero-content">
           <span class="eyebrow" data-i18n="hero.eyebrow">Creative learner · Jizzakh, Uzbekistan</span>
           <h1 class="identity-heading" aria-label="Islombek Xabibullayev">
-            <span class="identity-word" id="identity-word" data-text="I.Xabibullayev" aria-hidden="true">I.Xabibullayev</span>
+            <span class="identity-word" id="identity-word" data-text="Islombek" aria-hidden="true">Islombek</span>
             <span class="sr-only">Islombek Xabibullayev</span>
           </h1>
           <p class="hero-meta"><span data-i18n="hero.age">17 yosh</span> <span aria-hidden="true">·</span> <span data-i18n="hero.grade">11-sinf o‘quvchisi</span></p>
@@ -975,7 +975,7 @@
       { uz: "Bugungi mehnating ertangi imkoniyatlaringni yaratadi.", en: "The effort you make today creates your opportunities tomorrow." }
     ];
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; const identityWord = document.getElementById("identity-word"); const identityNames = ["Islombek", "Xabibullayev"]; let identityNameIndex = 0; if (prefersReducedMotion) { identityWord.textContent = "Islombek Xabibullayev"; identityWord.dataset.text = identityWord.textContent; } else { window.setInterval(() => { identityWord.classList.add("is-leaving"); window.setTimeout(() => { identityNameIndex = (identityNameIndex + 1) % identityNames.length; identityWord.textContent = identityNames[identityNameIndex]; identityWord.dataset.text = identityNames[identityNameIndex]; identityWord.classList.remove("is-leaving"); identityWord.classList.add("is-entering"); window.setTimeout(() => identityWord.classList.remove("is-entering"), 480); }, 220); }, 2800); }
     const factTitle = document.getElementById("space-title");
     const factText = document.getElementById("space-fact");
     const factCategory = document.getElementById("space-category");
