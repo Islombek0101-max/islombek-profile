@@ -63,7 +63,7 @@
     .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(250px, .7fr) minmax(0, 1.3fr); align-items: center; gap: clamp(30px, 5vw, 72px); }
     .hero-content { max-width: 760px; justify-self: end; text-align: right; }
     .hero-content > .eyebrow { justify-content: flex-end; }
-    .identity-heading { max-width: none; min-height: 1.2em; margin: 22px 0 16px; font-size: clamp(42px, 7vw, 86px); line-height: 1.08; letter-spacing: -.075em; }
+    .identity-heading { max-width: none; min-height: 1.28em; margin: 22px 0 16px; font-size: clamp(42px, 7vw, 86px); line-height: 1.2; letter-spacing: -.075em; }
     .identity-word { position: relative; display: inline-block; background: linear-gradient(105deg, #a5f3fc, #8b7bff 45%, #e9d5ff 70%, #a5f3fc); background-size: 240% 100%; background-clip: text; color: transparent; -webkit-background-clip: text; filter: drop-shadow(0 0 24px rgba(139,123,255,.24)); animation: name-reveal .9s cubic-bezier(.2,.8,.2,1) both, name-shine 6s ease-in-out 1s infinite; }
     .identity-word::before, .identity-word::after { position: absolute; inset: 0; content: attr(data-text); opacity: 0; pointer-events: none; -webkit-text-fill-color: currentColor; }
     .identity-word::before { color: #67e8f9; animation: name-glitch-cyan 7s steps(1,end) 1.4s infinite; }
@@ -499,7 +499,6 @@
         <div class="section-heading">
           <span class="eyebrow" data-i18n="terminal.eyebrow">Interaktiv terminal</span>
           <h2 data-i18n="terminal.title">Buyruq yozib, sahifani o‘rganing.</h2>
-          <p data-i18n="terminal.intro">Bu xavfsiz, namoyish terminali: faqat portfolio bo‘yicha tayyor buyruqlar ishlaydi, qurilmangizda hech qanday kod bajarilmaydi.</p>
         </div>
         <div class="terminal-window">
           <div class="terminal-bar" aria-hidden="true">
@@ -565,7 +564,7 @@
         "interests.eyebrow": "In my free time", "interests.title": "Things that inspire me.", "interests.intro": "My interests help me unwind and broaden my perspective.", "interests.football": "Playing football", "interests.footballText": "Football gives me movement, teamwork, and the joy of being on the pitch.", "interests.music": "Listening to music", "interests.musicText": "Music lifts my mood and helps me relax.", "interests.space": "Exploring space", "interests.spaceText": "I am curious about planets, stars, and the mysteries of the universe.",
         "goals.eyebrow": "Milestones I am aiming for", "goals.title": "My future goals.", "goals.intro": "I want to turn my interests into practical knowledge and meaningful projects.", "goals.logistics": "Learning about logistics", "goals.logisticsText": "Build strong knowledge of logistics and become a skilled professional.", "goals.it": "Growing my IT knowledge", "goals.itText": "Learn new technologies and apply my knowledge in practical projects.", "goals.learning": "Expanding my knowledge", "goals.learningText": "Improve my English and pursue new experiences and opportunities.",
         "space.eyebrow": "Space journal", "space.title": "Space: a universe of discovery.", "space.intro": "Discover a new space fact each visit, then try simple, safe activities at home.", "space.another": "Another fact ↻", "space.experimentMoon": "Track the Moon's phases", "space.experimentMoonText": "For a month, observe the Moon at the same time each day and sketch its shape. Its appearance changes, but the Moon itself does not disappear.", "space.experimentCrater": "How do craters form?", "space.experimentCraterText": "Spread flour on a tray and dust it with cocoa. Drop a small soft ball from different heights and compare the marks. Keep it away from your eyes.", "space.experimentScale": "Model the solar system", "space.experimentScaleText": "Imagine the Sun as a 10 cm circle and place the planets according to their distances. You will see how far apart they really are.",
-        "terminal.eyebrow": "Interactive terminal", "terminal.title": "Explore the page with commands.", "terminal.intro": "This is a safe demo terminal: only portfolio commands work; no code runs on your device.", "terminal.welcome": "Welcome to the portfolio terminal. Type help to see available commands.", "terminal.placeholder": "Enter a command (help)", "terminal.examples": "Try:",
+        "terminal.eyebrow": "Interactive terminal", "terminal.title": "Explore the page with commands.", "terminal.welcome": "Welcome to the portfolio terminal. Type help to see available commands.", "terminal.placeholder": "Enter a command (help)", "terminal.examples": "Try:",
         "contact.mottoLabel": "Looking ahead", "contact.motto": "Every big goal begins with knowledge and determination.", "contact.eyebrow": "Contact", "contact.title": "Have something in mind?", "contact.intro": "Reach out through the links below for collaboration, questions, or just a friendly chat.", "contact.prev": "Previous contact method", "contact.next": "Next contact method", "contact.links": "Contact links", "contact.slides": "Contact slides",
         "footer.motto": "Learn with curiosity. Move forward with purpose."
       }
