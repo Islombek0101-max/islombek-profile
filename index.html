@@ -53,25 +53,38 @@
     .nav-links a { color: var(--muted); font-size: 13px; font-weight: 650; text-decoration: none; transition: color .25s ease; }
     .nav-links a:hover { color: var(--green); }
     .nav-cta { padding: 11px 15px; border-radius: 10px; background: var(--green); color: white !important; }
+    .language-toggle { display: inline-flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: rgba(17,21,39,.8); }
+    .language-option { min-width: 38px; padding: 7px 9px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 800; transition: color .2s, background .2s; }
+    .language-option[aria-pressed="true"] { background: linear-gradient(110deg, #635bff, #934dff); color: white; }
 
     .hero { position: relative; display: grid; min-height: min(820px, calc(100svh - 72px)); align-items: center; overflow: hidden; padding: 72px 0 64px; }
     .hero::after { position: absolute; z-index: 0; top: 50%; left: 50%; width: min(900px, 100vw); height: 620px; border-radius: 50%; background: radial-gradient(ellipse, rgba(69,50,175,.22), rgba(76,29,149,0) 68%); content: ""; pointer-events: none; transform: translate(-50%, -50%); animation: glow 8s ease-in-out infinite alternate; }
     #code-rain { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; opacity: .48; pointer-events: none; }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; justify-items: center; gap: 0; text-align: center; }
-    .hero-content { max-width: 930px; }
-    .identity-heading { max-width: none; min-height: 1.2em; margin: 22px 0 16px; font-size: clamp(42px, 9vw, 104px); line-height: 1.08; letter-spacing: -.075em; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(250px, .7fr) minmax(0, 1.3fr); align-items: center; gap: clamp(30px, 5vw, 72px); }
+    .hero-content { max-width: 760px; justify-self: end; text-align: right; }
+    .hero-content > .eyebrow { justify-content: flex-end; }
+    .identity-heading { max-width: none; min-height: 1.2em; margin: 22px 0 16px; font-size: clamp(42px, 7vw, 86px); line-height: 1.08; letter-spacing: -.075em; }
     .identity-word { position: relative; display: inline-block; background: linear-gradient(105deg, #a5f3fc, #8b7bff 45%, #e9d5ff 70%, #a5f3fc); background-size: 240% 100%; background-clip: text; color: transparent; -webkit-background-clip: text; filter: drop-shadow(0 0 24px rgba(139,123,255,.24)); animation: name-reveal .9s cubic-bezier(.2,.8,.2,1) both, name-shine 6s ease-in-out 1s infinite; }
     .identity-word::before, .identity-word::after { position: absolute; inset: 0; content: attr(data-text); opacity: 0; pointer-events: none; -webkit-text-fill-color: currentColor; }
     .identity-word::before { color: #67e8f9; animation: name-glitch-cyan 7s steps(1,end) 1.4s infinite; }
     .identity-word::after { color: #c084fc; animation: name-glitch-violet 7s steps(1,end) 1.4s infinite; }
     .hero-meta { margin: 0; color: #d3d5ec; font-size: 14px; letter-spacing: .05em; }
-    .hero-copy { max-width: 650px; margin: 22px auto 0; }
+    .hero-copy { max-width: 650px; margin: 22px 0 0 auto; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .eyebrow::before { width: 8px; height: 8px; border-radius: 99px; background: var(--orange); content: ""; }
     h1 { max-width: 700px; margin: 18px 0 20px; font-size: clamp(42px, 6vw, 72px); line-height: .99; letter-spacing: -.065em; }
     h1 span { color: var(--green); }
-    .hero-copy { max-width: 555px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 17px; line-height: 1.75; }
     .identity-word::before, .identity-word::after { background: none; -webkit-background-clip: initial; }
+    .motivation-card { position: relative; max-width: 350px; padding: 25px; border: 1px solid rgba(167,139,250,.28); border-radius: 18px; background: linear-gradient(145deg, rgba(22,28,54,.78), rgba(27,18,55,.62)); box-shadow: 0 20px 60px rgba(0,0,0,.24); backdrop-filter: blur(18px); animation: float-in .8s ease both; }
+    .motivation-top { display: flex; align-items: center; gap: 9px; color: #c4b5fd; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .motivation-star { color: #67e8f9; font-size: 17px; }
+    .motivation-card blockquote { min-height: 112px; display: flex; align-items: center; margin: 18px 0; color: #f0efff; font-size: clamp(18px, 2vw, 23px); font-weight: 650; line-height: 1.55; letter-spacing: -.025em; transition: opacity .3s ease, transform .3s ease; }
+    .motivation-card blockquote.is-changing { opacity: 0; transform: translateY(8px); }
+    .motivation-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
+    .motivation-dots { display: flex; gap: 5px; }
+    .motivation-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(196,181,253,.3); transition: width .25s, background .25s; }
+    .motivation-dot.active { width: 18px; border-radius: 99px; background: #8b7bff; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 22px 0 68px; }
     .stat { display: flex; align-items: center; gap: 14px; padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: rgba(20,25,45,.58); backdrop-filter: blur(16px); }
     .stat-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(196,181,253,.14); border-radius: 13px; background: rgba(139,123,255,.13); font-size: 19px; }
@@ -133,6 +146,22 @@
     .fact-refresh:hover { transform: translateY(-2px); background: rgba(139,123,255,.2); }
     .experiment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .experiment-card { min-height: 210px; }
+    .terminal-window { overflow: hidden; border: 1px solid rgba(103,232,249,.2); border-radius: 17px; background: rgba(4,8,18,.9); box-shadow: 0 22px 65px rgba(0,0,0,.3); }
+    .terminal-bar { display: flex; align-items: center; gap: 7px; padding: 14px 17px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .terminal-light { width: 9px; height: 9px; border-radius: 50%; background: #fb7185; }
+    .terminal-light:nth-child(2) { background: #fbbf24; }
+    .terminal-light:nth-child(3) { background: #34d399; }
+    .terminal-caption { flex: 1; margin-left: 8px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 11px; text-align: center; }
+    .terminal-output { min-height: 170px; max-height: 280px; overflow: auto; padding: 18px 20px 8px; color: #b7c1d9; font: 13px/1.8 ui-monospace, Consolas, monospace; }
+    .terminal-line { margin: 0 0 5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .terminal-line.command { color: #5eead4; }
+    .terminal-line.system { color: #c4b5fd; }
+    .terminal-line.error { color: #fda4af; }
+    .terminal-form { display: flex; align-items: center; gap: 9px; padding: 12px 20px 18px; color: #5eead4; font: 13px ui-monospace, Consolas, monospace; }
+    .terminal-form input { width: 100%; min-width: 0; padding: 8px 0; border: 0; outline: 0; background: transparent; color: #f4f5ff; font: inherit; }
+    .terminal-form input::placeholder { color: #67718a; }
+    .terminal-help { margin-top: 12px; color: var(--muted); font-size: 12px; }
+    .terminal-help code { color: #c4b5fd; }
     .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 36px; border: 1px solid var(--line); border-radius: 20px; background: rgba(18,23,42,.76); backdrop-filter: blur(20px); box-shadow: var(--shadow); }
 
     .contact { padding: 66px 0; }
@@ -140,9 +169,21 @@
     .contact-motto h2 { margin: 13px 0 0; background: linear-gradient(100deg, #f4f5ff, #c4b5fd 55%, #67e8f9); background-clip: text; color: transparent; -webkit-background-clip: text; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.05em; }
     .contact-box h2 { margin: 10px 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.05em; }
     .contact-box p { max-width: 550px; margin: 0; color: var(--muted); line-height: 1.7; }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 9px; }
-    .contact-link { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 13px; border: 1px solid rgba(167,139,250,.26); border-radius: 10px; background: rgba(139,123,255,.08); color: #d7ceff; font-size: 12px; font-weight: 750; text-decoration: none; transition: transform .22s ease, background .22s ease, border-color .22s ease; }
-    .contact-link:hover { transform: translateY(-3px); border-color: rgba(167,139,250,.55); background: rgba(139,123,255,.18); }
+    .contact-slider { width: min(100%, 410px); min-height: 174px; }
+    .contact-slide { display: flex; min-height: 122px; align-items: center; gap: 16px; padding: 20px; border: 1px solid rgba(167,139,250,.28); border-radius: 15px; background: linear-gradient(130deg, rgba(99,91,255,.13), rgba(45,212,191,.06)); text-decoration: none; transition: transform .35s ease, opacity .35s ease, border-color .25s ease; }
+    .contact-slide.is-changing { transform: translateX(18px); opacity: 0; }
+    .contact-slide:hover { border-color: rgba(167,139,250,.58); }
+    .contact-slide-icon { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: 14px; background: rgba(139,123,255,.16); color: #d7ceff; font-size: 21px; }
+    .contact-slide-copy { min-width: 0; flex: 1; }
+    .contact-slide-copy strong { display: block; color: #f4f5ff; font-size: 15px; }
+    .contact-slide-copy span { display: block; margin-top: 5px; overflow-wrap: anywhere; color: var(--muted); font-size: 12px; }
+    .contact-slide-arrow { color: #67e8f9; font-size: 20px; }
+    .contact-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 11px; }
+    .contact-controls button { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.04); color: #e7e9f8; cursor: pointer; transition: background .2s, border-color .2s; }
+    .contact-controls button:hover { border-color: rgba(167,139,250,.45); background: rgba(139,123,255,.12); }
+    .contact-dots { display: flex; align-items: center; gap: 6px; }
+    .contact-dot { width: 6px !important; height: 6px !important; padding: 0; border: 0 !important; border-radius: 50% !important; background: rgba(196,181,253,.32) !important; }
+    .contact-dot.active { width: 18px !important; border-radius: 999px !important; background: #8b7bff !important; }
     footer { padding: 20px 0 28px; color: var(--muted); font-size: 12px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
     @keyframes float-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
@@ -153,6 +194,7 @@
     @keyframes name-glitch-cyan { 0%, 91%, 95%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(0 100% 0 0); } 92% { opacity: .8; transform: translate(5px,-2px); clip-path: inset(14% 0 68% 0); } 93% { opacity: .55; transform: translate(-3px,1px); clip-path: inset(55% 0 28% 0); } 94% { opacity: .7; transform: translate(3px,0); clip-path: inset(82% 0 7% 0); } }
     @keyframes name-glitch-violet { 0%, 91%, 95%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(0 100% 0 0); } 92% { opacity: .65; transform: translate(-4px,2px); clip-path: inset(62% 0 19% 0); } 93% { opacity: .8; transform: translate(3px,-1px); clip-path: inset(9% 0 76% 0); } 94% { opacity: .5; transform: translate(-2px,0); clip-path: inset(40% 0 46% 0); } }
     @keyframes progress-reveal { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes contact-enter { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     .hero-content { animation: float-in .7s ease both; }
     .stat, .info-card, .space-feature { animation: float-in .65s ease both; }
     .cards .info-card:nth-child(2), .experiment-grid .info-card:nth-child(2) { animation-delay: .08s; }
@@ -166,7 +208,15 @@
       .nav-links a:not(.nav-cta) { display: none; }
       .hero { min-height: calc(100svh - 64px); padding: 55px 0 48px; }
       .hero-grid, .about-grid, .space-feature { grid-template-columns: 1fr; gap: 22px; }
+      .hero-grid { gap: 32px; }
+      .motivation-card { max-width: 100%; }
+      .motivation-card blockquote { min-height: 82px; }
+      .hero-content { justify-self: center; text-align: center; }
+      .hero-content > .eyebrow { justify-content: center; }
+      .hero-copy { margin-right: auto; }
       .identity-heading { font-size: clamp(30px, 9vw, 66px); }
+      .nav { flex-wrap: wrap; padding-block: 9px; }
+      .nav-links { flex: 1; justify-content: flex-end; }
       .stats { grid-template-columns: 1fr; gap: 9px; padding-bottom: 42px; }
       .stat { padding: 13px; }
       section { padding: 53px 0; }
@@ -177,11 +227,17 @@
       .space-art span { font-size: 68px; }
       .space-feature { padding: 22px; }
       .contact-box { align-items: flex-start; flex-direction: column; padding: 27px; }
+      .contact-slider { width: 100%; }
     }
     @media (max-width: 460px) {
       .cards { grid-template-columns: 1fr; }
       .experiment-grid { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; }
+      .nav { gap: 10px; }
+      .brand { font-size: 14px; }
+      .nav-links { gap: 8px; }
+      .language-option { min-width: 32px; padding: 6px; }
+      .terminal-output { padding-inline: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -190,18 +246,23 @@
 </head>
 <body>
   <header class="header">
-    <nav class="nav wrap" aria-label="Asosiy navigatsiya">
+    <nav class="nav wrap" aria-label="Asosiy navigatsiya" data-i18n-aria="nav.label">
       <a class="brand" href="#bosh-sahifa" aria-label="Bosh sahifaga qaytish">
         <span class="brand-mark">IX</span>
         <span>Islombek<span style="color:var(--green)">.</span></span>
       </a>
       <div class="nav-links">
-        <a href="#men-haqimda">Men haqimda</a>
-        <a href="#skills">Ko‘nikmalar</a>
-        <a href="#yutuqlar">Yutuqlar</a>
-        <a href="#qiziqishlar">Qiziqishlar</a>
-        <a href="#koinot">Koinot</a>
-        <a class="nav-cta" href="#aloqa">Bog‘lanish ↗</a>
+        <a href="#men-haqimda" data-i18n="nav.about">Men haqimda</a>
+        <a href="#skills" data-i18n="nav.skills">Ko‘nikmalar</a>
+        <a href="#yutuqlar" data-i18n="nav.achievements">Yutuqlar</a>
+        <a href="#qiziqishlar" data-i18n="nav.interests">Qiziqishlar</a>
+        <a href="#koinot" data-i18n="nav.space">Koinot</a>
+        <a href="#terminal" data-i18n="nav.terminal">Terminal</a>
+        <a class="nav-cta" href="#aloqa" data-i18n="nav.contact">Bog‘lanish ↗</a>
+      </div>
+      <div class="language-toggle" role="group" aria-label="Tilni tanlang" data-i18n-aria="nav.language">
+        <button class="language-option" type="button" data-language="uz" aria-pressed="true">UZ</button>
+        <button class="language-option" type="button" data-language="en" aria-pressed="false">EN</button>
       </div>
     </nav>
   </header>
@@ -210,39 +271,44 @@
     <section class="hero" id="bosh-sahifa">
       <canvas id="code-rain" aria-hidden="true"></canvas>
       <div class="hero-grid wrap">
+        <aside class="motivation-card" aria-live="polite">
+          <div class="motivation-top"><span class="motivation-star" aria-hidden="true">✦</span><span data-i18n="motivation.label">Kunlik ilhom</span></div>
+          <blockquote id="motivation-text"></blockquote>
+          <div class="motivation-bottom"><span id="motivation-count">01 / 06</span><div class="motivation-dots" id="motivation-dots" aria-hidden="true"></div></div>
+        </aside>
         <div class="hero-content">
-          <span class="eyebrow">Shaxsiy sahifam · Jizzax, O‘zbekiston</span>
+          <span class="eyebrow" data-i18n="hero.eyebrow">Shaxsiy sahifam · Jizzax, O‘zbekiston</span>
           <h1 class="identity-heading" aria-label="Islombek Xabibullayev">
             <span class="identity-word" id="identity-word" data-text="I.Xabibullayev" aria-hidden="true">I.Xabibullayev</span>
             <span class="sr-only">Islombek Xabibullayev</span>
           </h1>
-          <p class="hero-meta">17 yosh <span aria-hidden="true">·</span> 11-sinf o‘quvchisi</p>
-          <p class="hero-copy">Yangi bilimlar, katta maqsadlar va doimiy rivojlanishga intilaman. Hozir 11-sinfda o‘qiyman, kelajakda IT va logistika sohalarida o‘z yo‘limni yaratmoqchiman.</p>
+          <p class="hero-meta"><span data-i18n="hero.age">17 yosh</span> <span aria-hidden="true">·</span> <span data-i18n="hero.grade">11-sinf o‘quvchisi</span></p>
+          <p class="hero-copy" data-i18n="hero.copy">Yangi bilimlar, katta maqsadlar va doimiy rivojlanishga intilaman. Hozir 11-sinfda o‘qiyman, kelajakda IT va logistika sohalarida o‘z yo‘limni yaratmoqchiman.</p>
         </div>
       </div>
     </section>
 
-    <div class="stats wrap" aria-label="Qisqacha">
-      <div class="stat"><span class="stat-icon" aria-hidden="true">🎓</span><div><strong>11-sinf</strong><span>Hozirgi bosqichim</span></div></div>
-      <div class="stat"><span class="stat-icon" aria-hidden="true">🌍</span><div><strong>B2 · IELTS 6.5</strong><span>Ingliz tili natijalarim</span></div></div>
-      <div class="stat"><span class="stat-icon" aria-hidden="true">🚀</span><div><strong>IT + logistika</strong><span>Kelajakdagi yo‘nalishim</span></div></div>
+    <div class="stats wrap" aria-label="Qisqacha" data-i18n-aria="stats.label">
+      <div class="stat"><span class="stat-icon" aria-hidden="true">🎓</span><div><strong>11-sinf</strong><span data-i18n="stats.grade">Hozirgi bosqichim</span></div></div>
+      <div class="stat"><span class="stat-icon" aria-hidden="true">🌍</span><div><strong>B2 · IELTS 6.5</strong><span data-i18n="stats.english">Ingliz tili natijalarim</span></div></div>
+      <div class="stat"><span class="stat-icon" aria-hidden="true">🚀</span><div><strong data-i18n="stats.directionValue">IT + logistika</strong><span data-i18n="stats.direction">Kelajakdagi yo‘nalishim</span></div></div>
     </div>
 
     <section id="men-haqimda">
       <div class="wrap">
         <div class="section-heading">
-          <span class="eyebrow">Men haqimda</span>
-          <h2>Qiziqishdan maqsad sari.</h2>
-          <p>O‘rganish, izlanish va yangi tajribalar orttirish — har kungi rivojlanishimning bir qismi.</p>
+          <span class="eyebrow" data-i18n="about.eyebrow">Men haqimda</span>
+          <h2 data-i18n="about.title">Qiziqishdan maqsad sari.</h2>
+          <p data-i18n="about.intro">O‘rganish, izlanish va yangi tajribalar orttirish — har kungi rivojlanishimning bir qismi.</p>
         </div>
         <div class="about-grid">
           <div class="about-copy">
-            <p>Men <strong>Islombek Xabibullayev</strong>, Jizzax viloyatida yashayman. 17 yoshdaman va hozir 11-sinfda tahsil olyapman.</p>
-            <p>Ingliz tilini o‘rganish orqali dunyoqarashimni kengaytirishga harakat qilaman. Fazo sirlariga qiziqishim yangi savollar berishga, maqsadlarim esa kelajakni rejalashga undaydi.</p>
+            <p data-i18n="about.bio1">Men Islombek Xabibullayev, Jizzax viloyatida yashayman. 17 yoshdaman va hozir 11-sinfda tahsil olyapman.</p>
+            <p data-i18n="about.bio2">Ingliz tilini o‘rganish orqali dunyoqarashimni kengaytirishga harakat qilaman. Fazo sirlariga qiziqishim yangi savollar berishga, maqsadlarim esa kelajakni rejalashga undaydi.</p>
           </div>
           <div class="about-note">
-            <blockquote>“Har bir katta maqsad kichik, izchil qadamlardan boshlanadi.”</blockquote>
-            <span>MENING TAMOYILIM</span>
+            <blockquote data-i18n="about.quote">“Har bir katta maqsad kichik, izchil qadamlardan boshlanadi.”</blockquote>
+            <span data-i18n="about.principle">MENING TAMOYILIM</span>
           </div>
         </div>
       </div>
@@ -251,56 +317,56 @@
     <section class="soft-section" id="skills">
       <div class="wrap">
         <div class="section-heading">
-          <span class="eyebrow">Skills dashboard</span>
-          <h2>O‘rganayotgan va egallagan ko‘nikmalarim.</h2>
-          <p>Til bo‘yicha erishgan natijalarim va hozir IT sohasida o‘rganayotgan yo‘nalishlarim bir joyda.</p>
+          <span class="eyebrow" data-i18n="skills.eyebrow">Skills dashboard</span>
+          <h2 data-i18n="skills.title">O‘rganayotgan va egallagan ko‘nikmalarim.</h2>
+          <p data-i18n="skills.intro">Til bo‘yicha erishgan natijalarim va hozir IT sohasida o‘rganayotgan yo‘nalishlarim bir joyda.</p>
         </div>
         <div class="skills-dashboard">
           <article class="skill-panel">
             <div class="skill-panel-heading">
               <span class="skill-panel-icon" aria-hidden="true">🌐</span>
-              <div><h3>Ingliz tili</h3><p>Natijalar va davomiy rivojlanish</p></div>
+              <div><h3 data-i18n="skills.english">Ingliz tili</h3><p data-i18n="skills.englishIntro">Natijalar va davomiy rivojlanish</p></div>
             </div>
             <div class="skill-progress">
-              <div class="skill-progress-label"><span>Shaxsiy rivojlanish bahom</span><strong>90%</strong></div>
+              <div class="skill-progress-label"><span data-i18n="skills.selfRating">Shaxsiy rivojlanish bahom</span><strong>90%</strong></div>
               <div class="skill-progress-track" role="progressbar" aria-label="Ingliz tilini rivojlantirish bo‘yicha shaxsiy baho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><div class="skill-progress-fill" style="--progress: 90%"></div></div>
             </div>
             <div class="skill-list">
               <div class="skill-item">
                 <div class="skill-item-top"><strong>CEFR darajasi</strong><span class="skill-status">B2</span></div>
-                <p>Mustaqil foydalanuvchi darajasi.</p>
+                <p data-i18n="skills.cefrText">Mustaqil foydalanuvchi darajasi.</p>
               </div>
               <div class="skill-item">
                 <div class="skill-item-top"><strong>IELTS</strong><span class="skill-status">6.5</span></div>
-                <p>Imtihon natijam.</p>
+                <p data-i18n="skills.ieltsText">Imtihon natijam.</p>
               </div>
               <div class="skill-item">
-                <div class="skill-item-top"><strong>Til ko‘nikmalarini rivojlantirish</strong><span class="skill-status learning">Davom etmoqda</span></div>
-                <p>Ingliz tilimni yanada mukammallashtiryapman.</p>
+                <div class="skill-item-top"><strong data-i18n="skills.languageProgress">Til ko‘nikmalarini rivojlantirish</strong><span class="skill-status learning" data-i18n="status.inProgress">Davom etmoqda</span></div>
+                <p data-i18n="skills.languageProgressText">Ingliz tilimni yanada mukammallashtiryapman.</p>
               </div>
             </div>
           </article>
           <article class="skill-panel">
             <div class="skill-panel-heading">
               <span class="skill-panel-icon" aria-hidden="true">⌘</span>
-              <div><h3>IT va texnologiya</h3><p>Hozirgi o‘rganish yo‘nalishim</p></div>
+              <div><h3 data-i18n="skills.it">IT va texnologiya</h3><p data-i18n="skills.currentLearning">Hozirgi o‘rganish yo‘nalishim</p></div>
             </div>
             <div class="skill-progress">
-              <div class="skill-progress-label"><span>Shaxsiy rivojlanish bahom</span><strong>15%</strong></div>
+              <div class="skill-progress-label"><span data-i18n="skills.selfRating">Shaxsiy rivojlanish bahom</span><strong>15%</strong></div>
               <div class="skill-progress-track" role="progressbar" aria-label="IT sohasini o‘rganish bo‘yicha shaxsiy baho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15"><div class="skill-progress-fill" style="--progress: 15%"></div></div>
             </div>
             <div class="skill-list">
               <div class="skill-item">
-                <div class="skill-item-top"><strong>IT sohasi bilan tanishish</strong><span class="skill-status learning">O‘rganmoqdaman</span></div>
-                <p>Yangi bilimlarni bosqichma-bosqich o‘zlashtiryapman.</p>
+                <div class="skill-item-top"><strong data-i18n="skills.itIntro">IT sohasi bilan tanishish</strong><span class="skill-status learning" data-i18n="status.learning">O‘rganmoqdaman</span></div>
+                <p data-i18n="skills.itIntroText">Yangi bilimlarni bosqichma-bosqich o‘zlashtiryapman.</p>
               </div>
               <div class="skill-item">
-                <div class="skill-item-top"><strong>Raqamli ko‘nikmalar</strong><span class="skill-status learning">Rivojlantiryapman</span></div>
-                <p>Texnologiyalarni amalda qo‘llashni o‘rganish — keyingi qadamim.</p>
+                <div class="skill-item-top"><strong data-i18n="skills.digital">Raqamli ko‘nikmalar</strong><span class="skill-status learning" data-i18n="status.developing">Rivojlantiryapman</span></div>
+                <p data-i18n="skills.digitalText">Texnologiyalarni amalda qo‘llashni o‘rganish — keyingi qadamim.</p>
               </div>
               <div class="skill-item">
-                <div class="skill-item-top"><strong>Dasturlash</strong><span class="skill-status learning">Maqsad</span></div>
-                <p>Dasturlash asoslarini o‘rganib, kichik loyihalar yaratmoqchiman.</p>
+                <div class="skill-item-top"><strong data-i18n="skills.coding">Dasturlash</strong><span class="skill-status learning" data-i18n="status.goal">Maqsad</span></div>
+                <p data-i18n="skills.codingText">Dasturlash asoslarini o‘rganib, kichik loyihalar yaratmoqchiman.</p>
               </div>
             </div>
           </article>
@@ -311,28 +377,28 @@
     <section class="soft-section" id="yutuqlar">
       <div class="wrap">
         <div class="section-heading">
-          <span class="eyebrow">Natijalarim</span>
-          <h2>Mehnat bilan erishilgan yutuqlar.</h2>
-          <p>Til o‘rganishdagi natijalarim — izlanish va muntazam mashq qilishga bo‘lgan intilishimning bir qismi.</p>
+          <span class="eyebrow" data-i18n="achievements.eyebrow">Natijalarim</span>
+          <h2 data-i18n="achievements.title">Mehnat bilan erishilgan yutuqlar.</h2>
+          <p data-i18n="achievements.intro">Til o‘rganishdagi natijalarim — izlanish va muntazam mashq qilishga bo‘lgan intilishimning bir qismi.</p>
         </div>
         <div class="cards">
           <article class="info-card achievement-card">
             <div class="info-icon" aria-hidden="true">📘</div>
             <h3>CEFR B2</h3>
-            <p>Ingliz tili bo‘yicha B2 daraja sertifikatiga egaman.</p>
-            <span class="score">MUSTAQIL FOYDALANUVCHI</span>
+            <p data-i18n="achievements.cefrText">Ingliz tili bo‘yicha B2 daraja sertifikatiga egaman.</p>
+            <span class="score" data-i18n="achievements.cefrLabel">MUSTAQIL FOYDALANUVCHI</span>
           </article>
           <article class="info-card achievement-card">
             <div class="info-icon" aria-hidden="true">🗣️</div>
             <h3>IELTS 6.5</h3>
-            <p>IELTS imtihonida 6.5 ball natijaga erishganman.</p>
-            <span class="score">IELTS NATIJASI</span>
+            <p data-i18n="achievements.ieltsText">IELTS imtihonida 6.5 ball natijaga erishganman.</p>
+            <span class="score" data-i18n="achievements.ieltsLabel">IELTS NATIJASI</span>
           </article>
           <article class="info-card achievement-card">
             <div class="info-icon" aria-hidden="true">🌱</div>
-            <h3>Doimiy o‘sish</h3>
-            <p>Yangi ko‘nikmalarni o‘rganib, oldimga qo‘ygan maqsadlar sari harakat qilaman.</p>
-            <span class="score">KEYINGI MARRA — OLDINDA</span>
+            <h3 data-i18n="achievements.growth">Doimiy o‘sish</h3>
+            <p data-i18n="achievements.growthText">Yangi ko‘nikmalarni o‘rganib, oldimga qo‘ygan maqsadlar sari harakat qilaman.</p>
+            <span class="score" data-i18n="achievements.growthLabel">KEYINGI MARRA — OLDINDA</span>
           </article>
         </div>
       </div>
@@ -341,25 +407,25 @@
     <section id="qiziqishlar">
       <div class="wrap">
         <div class="section-heading">
-          <span class="eyebrow">Bo‘sh vaqtimda</span>
-          <h2>Meni ilhomlantiradigan narsalar.</h2>
-          <p>Turli qiziqishlarim dam olishimga ham, dunyoqarashimni boyitishga ham yordam beradi.</p>
+          <span class="eyebrow" data-i18n="interests.eyebrow">Bo‘sh vaqtimda</span>
+          <h2 data-i18n="interests.title">Meni ilhomlantiradigan narsalar.</h2>
+          <p data-i18n="interests.intro">Turli qiziqishlarim dam olishimga ham, dunyoqarashimni boyitishga ham yordam beradi.</p>
         </div>
         <div class="cards">
           <article class="info-card">
             <div class="info-icon" aria-hidden="true">⚽</div>
-            <h3>Futbol o‘ynash</h3>
-            <p>Harakat, jamoaviylik va maydondagi zavq — futbol menga shularni beradi.</p>
+            <h3 data-i18n="interests.football">Futbol o‘ynash</h3>
+            <p data-i18n="interests.footballText">Harakat, jamoaviylik va maydondagi zavq — futbol menga shularni beradi.</p>
           </article>
           <article class="info-card">
             <div class="info-icon" aria-hidden="true">🎧</div>
-            <h3>Musiqa tinglash</h3>
-            <p>Musiqa kayfiyatimni ko‘taradi va hordiq chiqarishimga yordam beradi.</p>
+            <h3 data-i18n="interests.music">Musiqa tinglash</h3>
+            <p data-i18n="interests.musicText">Musiqa kayfiyatimni ko‘taradi va hordiq chiqarishimga yordam beradi.</p>
           </article>
           <article class="info-card">
             <div class="info-icon" aria-hidden="true">🪐</div>
-            <h3>Fazoni o‘rganish</h3>
-            <p>Sayyoralar, yulduzlar va koinot sirlarini bilishga qiziqaman.</p>
+            <h3 data-i18n="interests.space">Fazoni o‘rganish</h3>
+            <p data-i18n="interests.spaceText">Sayyoralar, yulduzlar va koinot sirlarini bilishga qiziqaman.</p>
           </article>
         </div>
       </div>
@@ -368,25 +434,25 @@
     <section class="soft-section" id="maqsadlar">
       <div class="wrap">
         <div class="section-heading">
-          <span class="eyebrow">Oldimga qo‘ygan marralar</span>
-          <h2>Kelajakdagi maqsadlarim.</h2>
-          <p>Qiziqishlarimni amaliy bilim va mazmunli loyihalarga aylantirishni xohlayman.</p>
+          <span class="eyebrow" data-i18n="goals.eyebrow">Oldimga qo‘ygan marralar</span>
+          <h2 data-i18n="goals.title">Kelajakdagi maqsadlarim.</h2>
+          <p data-i18n="goals.intro">Qiziqishlarimni amaliy bilim va mazmunli loyihalarga aylantirishni xohlayman.</p>
         </div>
         <div class="cards">
           <article class="info-card goal-card">
             <div class="info-icon" aria-hidden="true">🚚</div>
-            <h3>Logistika sohasini o‘rganish</h3>
-            <p>Logistika bo‘yicha chuqur bilim olib, sohada malakali mutaxassis bo‘lish.</p>
+            <h3 data-i18n="goals.logistics">Logistika sohasini o‘rganish</h3>
+            <p data-i18n="goals.logisticsText">Logistika bo‘yicha chuqur bilim olib, sohada malakali mutaxassis bo‘lish.</p>
           </article>
           <article class="info-card goal-card">
             <div class="info-icon" aria-hidden="true">🌿</div>
-            <h3>IT bilimlarimni rivojlantirish</h3>
-            <p>Yangi texnologiyalarni o‘rganib, bilimlarimni amaliy loyihalarda sinab ko‘rish.</p>
+            <h3 data-i18n="goals.it">IT bilimlarimni rivojlantirish</h3>
+            <p data-i18n="goals.itText">Yangi texnologiyalarni o‘rganib, bilimlarimni amaliy loyihalarda sinab ko‘rish.</p>
           </article>
           <article class="info-card goal-card">
             <div class="info-icon" aria-hidden="true">📚</div>
-            <h3>Bilimimni kengaytirish</h3>
-            <p>Ingliz tilini rivojlantirib, yangi tajriba va imkoniyatlar sari intilish.</p>
+            <h3 data-i18n="goals.learning">Bilimimni kengaytirish</h3>
+            <p data-i18n="goals.learningText">Ingliz tilini rivojlantirib, yangi tajriba va imkoniyatlar sari intilish.</p>
           </article>
         </div>
       </div>
@@ -395,9 +461,9 @@
     <section class="soft-section" id="koinot">
       <div class="wrap">
         <div class="section-heading">
-          <span class="eyebrow">Koinot kundaligi</span>
-          <h2>Fazo — cheksiz kashfiyotlar olami.</h2>
-          <p>Har safar sahifaga kirganingizda yangi koinot faktini ko‘ring, keyin uyda sinab ko‘rish mumkin bo‘lgan sodda tajribalarni kashf eting.</p>
+          <span class="eyebrow" data-i18n="space.eyebrow">Koinot kundaligi</span>
+          <h2 data-i18n="space.title">Fazo — cheksiz kashfiyotlar olami.</h2>
+          <p data-i18n="space.intro">Har safar sahifaga kirganingizda yangi koinot faktini ko‘ring, keyin uyda sinab ko‘rish mumkin bo‘lgan sodda tajribalarni kashf eting.</p>
         </div>
         <article class="space-feature" aria-live="polite">
           <div class="space-art" aria-hidden="true"><span id="space-emoji">🌌</span></div>
@@ -405,45 +471,76 @@
             <span class="space-tag" id="space-category">Bugungi koinot fakti</span>
             <h3 id="space-title">Koinotdan salom!</h3>
             <p id="space-fact">Qiziqarli fakt hozir yuklanmoqda…</p>
-            <button class="fact-refresh" id="fact-refresh" type="button">Yana bir fakt ↻</button>
+            <button class="fact-refresh" id="fact-refresh" type="button" data-i18n="space.another">Yana bir fakt ↻</button>
           </div>
         </article>
         <div class="experiment-grid">
           <article class="info-card experiment-card">
             <div class="info-icon" aria-hidden="true">🌑</div>
-            <h3>Oy fazalarini kuzating</h3>
-            <p>Bir oy davomida Oyni har kuni bir vaqtda kuzatib, shaklini kalendarga chizing. Uning ko‘rinishi o‘zgaradi, ammo Oyning o‘zi yo‘qolib qolmaydi.</p>
+            <h3 data-i18n="space.experimentMoon">Oy fazalarini kuzating</h3>
+            <p data-i18n="space.experimentMoonText">Bir oy davomida Oyni har kuni bir vaqtda kuzatib, shaklini kalendarga chizing. Uning ko‘rinishi o‘zgaradi, ammo Oyning o‘zi yo‘qolib qolmaydi.</p>
           </article>
           <article class="info-card experiment-card">
             <div class="info-icon" aria-hidden="true">☄️</div>
-            <h3>Kraterlar qanday paydo bo‘ladi?</h3>
-            <p>Patnisga un sepib, ustiga ozgina kakao kukuni qiling. Turli balandliklardan kichik yumshoq koptok tashlab, hosil bo‘lgan izlarni taqqoslang. Ko‘zga yaqin tashlamang.</p>
+            <h3 data-i18n="space.experimentCrater">Kraterlar qanday paydo bo‘ladi?</h3>
+            <p data-i18n="space.experimentCraterText">Patnisga un sepib, ustiga ozgina kakao kukuni qiling. Turli balandliklardan kichik yumshoq koptok tashlab, hosil bo‘lgan izlarni taqqoslang. Ko‘zga yaqin tashlamang.</p>
           </article>
           <article class="info-card experiment-card">
             <div class="info-icon" aria-hidden="true">📏</div>
-            <h3>Quyosh tizimini masshtablang</h3>
-            <p>Quyoshni 10 sm lik doira deb tasavvur qiling va sayyoralarni masofasiga qarab joylashtiring. Ular bir-biridan naqadar uzoqda ekanini ko‘rasiz.</p>
+            <h3 data-i18n="space.experimentScale">Quyosh tizimini masshtablang</h3>
+            <p data-i18n="space.experimentScaleText">Quyoshni 10 sm lik doira deb tasavvur qiling va sayyoralarni masofasiga qarab joylashtiring. Ular bir-biridan naqadar uzoqda ekanini ko‘rasiz.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="terminal">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="terminal.eyebrow">Interaktiv terminal</span>
+          <h2 data-i18n="terminal.title">Buyruq yozib, sahifani o‘rganing.</h2>
+          <p data-i18n="terminal.intro">Bu xavfsiz, namoyish terminali: faqat portfolio bo‘yicha tayyor buyruqlar ishlaydi, qurilmangizda hech qanday kod bajarilmaydi.</p>
+        </div>
+        <div class="terminal-window">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="terminal-light"></span><span class="terminal-light"></span><span class="terminal-light"></span>
+            <span class="terminal-caption">islombek@portfolio — demo terminal</span>
+          </div>
+          <div class="terminal-output" id="terminal-output" role="log" aria-live="polite">
+            <p class="terminal-line system" data-i18n="terminal.welcome">Portfolio terminaliga xush kelibsiz. Buyruqlar ro‘yxati uchun help yozing.</p>
+          </div>
+          <form class="terminal-form" id="terminal-form">
+            <label for="terminal-input" aria-hidden="true">❯</label>
+            <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Buyruq kiriting (help)" data-i18n-placeholder="terminal.placeholder" aria-label="Terminal buyrug‘i">
+          </form>
+        </div>
+        <p class="terminal-help"><span data-i18n="terminal.examples">Sinab ko‘ring:</span> <code>help</code> · <code>about</code> · <code>skills</code> · <code>contact</code> · <code>clear</code></p>
       </div>
     </section>
 
     <section class="contact" id="aloqa">
       <div class="wrap">
         <div class="contact-motto">
-          <span class="eyebrow">Kelajak sari</span>
-          <h2>Har bir katta maqsad bilim va qat’iyatdan boshlanadi.</h2>
+          <span class="eyebrow" data-i18n="contact.mottoLabel">Kelajak sari</span>
+          <h2 data-i18n="contact.motto">Har bir katta maqsad bilim va qat’iyatdan boshlanadi.</h2>
         </div>
         <div class="contact-box">
           <div>
-            <span class="eyebrow">Aloqa</span>
-            <h2>Biror fikringiz bormi?</h2>
-            <p>Hamkorlik, savol yoki shunchaki suhbat uchun quyidagi tarmoqlarda bog‘lanishingiz mumkin.</p>
+            <span class="eyebrow" data-i18n="contact.eyebrow">Aloqa</span>
+            <h2 data-i18n="contact.title">Biror fikringiz bormi?</h2>
+            <p data-i18n="contact.intro">Hamkorlik, savol yoki shunchaki suhbat uchun quyidagi tarmoqlarda bog‘lanishingiz mumkin.</p>
           </div>
-          <div class="contact-links" aria-label="Bog‘lanish havolalari">
-            <a class="contact-link" href="https://www.instagram.com/i.xabibullayew/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profilimni ochish">◎ Instagram ↗</a>
-            <a class="contact-link" href="https://t.me/xabibullayev0101" target="_blank" rel="noopener noreferrer" aria-label="Telegramda menga yozish">➤ Telegram ↗</a>
-            <a class="contact-link" href="mailto:xabibullayevislom618@gmail.com" aria-label="Menga elektron pochta yuborish">✉ Email ↗</a>
+          <div class="contact-slider" aria-label="Aloqa havolalari" data-i18n-aria="contact.links">
+            <a class="contact-slide" id="contact-slide" href="https://www.instagram.com/i.xabibullayew/" target="_blank" rel="noopener noreferrer">
+              <span class="contact-slide-icon" id="contact-icon" aria-hidden="true">◎</span>
+              <span class="contact-slide-copy"><strong id="contact-name">Instagram</strong><span id="contact-detail">@i.xabibullayew</span></span>
+              <span class="contact-slide-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="contact-controls">
+              <button type="button" id="contact-prev" aria-label="Oldingi aloqa usuli">←</button>
+              <div class="contact-dots" id="contact-dots" role="group" aria-label="Aloqa slaydlari"></div>
+              <button type="button" id="contact-next" aria-label="Keyingi aloqa usuli">→</button>
+            </div>
           </div>
         </div>
       </div>
@@ -451,55 +548,304 @@
   </main>
 
   <footer>
-    <div class="footer-inner wrap"><span>© <span id="year"></span> Islombek Xabibullayev</span><span>Qiziqish bilan o‘rgan, maqsad bilan harakat qil.</span></div>
+    <div class="footer-inner wrap"><span>© <span id="year"></span> Islombek Xabibullayev</span><span data-i18n="footer.motto">Qiziqish bilan o‘rgan, maqsad bilan harakat qil.</span></div>
   </footer>
 
   <script>
+    let currentLanguage = "uz";
+    const translations = {
+      en: {
+        "nav.label": "Main navigation", "nav.language": "Choose language", "nav.about": "About", "nav.skills": "Skills", "nav.achievements": "Achievements", "nav.interests": "Interests", "nav.space": "Space", "nav.terminal": "Terminal", "nav.contact": "Contact ↗",
+        "motivation.label": "Daily inspiration", "hero.eyebrow": "Personal portfolio · Jizzakh, Uzbekistan", "hero.age": "17 years old", "hero.grade": "11th-grade student", "hero.copy": "I am driven by new knowledge, big goals, and continuous growth. I am currently in 11th grade and hope to build my future in IT and logistics.",
+        "stats.label": "At a glance", "stats.grade": "My current stage", "stats.english": "English achievements", "stats.directionValue": "IT + logistics", "stats.direction": "My future directions",
+        "about.eyebrow": "About me", "about.title": "From curiosity to purpose.", "about.intro": "Learning, exploring, and gaining new experiences are part of my everyday growth.", "about.bio1": "I am Islombek Xabibullayev. I live in Jizzakh region, am 17 years old, and currently study in the 11th grade.", "about.bio2": "Learning English helps me broaden my perspective. My curiosity about space inspires new questions, while my goals encourage me to plan for the future.", "about.quote": "“Every big goal begins with small, consistent steps.”", "about.principle": "MY PRINCIPLE",
+        "skills.eyebrow": "Skills dashboard", "skills.title": "What I am learning and have achieved.", "skills.intro": "My language achievements and the areas of IT I am currently learning, all in one place.", "skills.english": "English", "skills.englishIntro": "Achievements and continuous growth", "skills.selfRating": "My self-assessed progress", "skills.cefrText": "Upper-intermediate independent user.", "skills.ieltsText": "My IELTS exam result.", "skills.languageProgress": "Improving language skills", "skills.languageProgressText": "I am continuing to improve my English.", "skills.it": "IT and technology", "skills.currentLearning": "What I am learning now", "skills.itIntro": "Exploring the IT field", "skills.itIntroText": "I am building my knowledge step by step.", "skills.digital": "Digital skills", "skills.digitalText": "Learning to apply technology in practice is my next step.", "skills.coding": "Programming", "skills.codingText": "I want to learn programming fundamentals and build small projects.",
+        "status.inProgress": "In progress", "status.learning": "Learning", "status.developing": "Developing", "status.goal": "Goal",
+        "achievements.eyebrow": "Achievements", "achievements.title": "Results built through effort.", "achievements.intro": "My language results reflect my commitment to learning and regular practice.", "achievements.cefrText": "I have earned a CEFR B2 English certificate.", "achievements.cefrLabel": "INDEPENDENT USER", "achievements.ieltsText": "I achieved an overall IELTS score of 6.5.", "achievements.ieltsLabel": "IELTS RESULT", "achievements.growth": "Continuous growth", "achievements.growthText": "I keep learning new skills and working toward my goals.", "achievements.growthLabel": "MORE MILESTONES AHEAD",
+        "interests.eyebrow": "In my free time", "interests.title": "Things that inspire me.", "interests.intro": "My interests help me unwind and broaden my perspective.", "interests.football": "Playing football", "interests.footballText": "Football gives me movement, teamwork, and the joy of being on the pitch.", "interests.music": "Listening to music", "interests.musicText": "Music lifts my mood and helps me relax.", "interests.space": "Exploring space", "interests.spaceText": "I am curious about planets, stars, and the mysteries of the universe.",
+        "goals.eyebrow": "Milestones I am aiming for", "goals.title": "My future goals.", "goals.intro": "I want to turn my interests into practical knowledge and meaningful projects.", "goals.logistics": "Learning about logistics", "goals.logisticsText": "Build strong knowledge of logistics and become a skilled professional.", "goals.it": "Growing my IT knowledge", "goals.itText": "Learn new technologies and apply my knowledge in practical projects.", "goals.learning": "Expanding my knowledge", "goals.learningText": "Improve my English and pursue new experiences and opportunities.",
+        "space.eyebrow": "Space journal", "space.title": "Space: a universe of discovery.", "space.intro": "Discover a new space fact each visit, then try simple, safe activities at home.", "space.another": "Another fact ↻", "space.experimentMoon": "Track the Moon's phases", "space.experimentMoonText": "For a month, observe the Moon at the same time each day and sketch its shape. Its appearance changes, but the Moon itself does not disappear.", "space.experimentCrater": "How do craters form?", "space.experimentCraterText": "Spread flour on a tray and dust it with cocoa. Drop a small soft ball from different heights and compare the marks. Keep it away from your eyes.", "space.experimentScale": "Model the solar system", "space.experimentScaleText": "Imagine the Sun as a 10 cm circle and place the planets according to their distances. You will see how far apart they really are.",
+        "terminal.eyebrow": "Interactive terminal", "terminal.title": "Explore the page with commands.", "terminal.intro": "This is a safe demo terminal: only portfolio commands work; no code runs on your device.", "terminal.welcome": "Welcome to the portfolio terminal. Type help to see available commands.", "terminal.placeholder": "Enter a command (help)", "terminal.examples": "Try:",
+        "contact.mottoLabel": "Looking ahead", "contact.motto": "Every big goal begins with knowledge and determination.", "contact.eyebrow": "Contact", "contact.title": "Have something in mind?", "contact.intro": "Reach out through the links below for collaboration, questions, or just a friendly chat.", "contact.prev": "Previous contact method", "contact.next": "Next contact method", "contact.links": "Contact links", "contact.slides": "Contact slides",
+        "footer.motto": "Learn with curiosity. Move forward with purpose."
+      }
+    };
     const spaceFacts = [
-      { title: "Quyosh nuri — qadimiy xabar", text: "Quyosh nuri Yerga taxminan 8 daqiqada yetib keladi. Shu sabab maxsus himoyalangan asboblar bilan kuzatilgan Quyoshning ko‘rinishi ham bir necha daqiqa oldingi holatidir. Quyoshga oddiy ko‘z bilan qarash xavfli.", category: "Quyosh", emoji: "☀️" },
-      { title: "Venerada kun juda uzun", text: "Venera o‘z o‘qi atrofida shu qadar sekin aylanadiki, uning bir kuni sayyoraning Quyosh atrofida bir marta aylanishidan ham uzunroq.", category: "Sayyoralar", emoji: "🪐" },
-      { title: "Saturn suvda suzarmidi?", text: "Saturnning o‘rtacha zichligi suvnikidan past. Yetarlicha ulkan okean bo‘lganida, nazariy jihatdan suzishi mumkin edi — albatta, bunday okean amalda mavjud emas.", category: "Sayyoralar", emoji: "🪐" },
-      { title: "Oy har yili uzoqlashadi", text: "Oy Yerdan yiliga qariyb 3,8 santimetr uzoqlashmoqda. Bu masofa lazer bilan o‘lchanadi: Apollo missiyalari qoldirgan maxsus qaytargichlarga nur yuboriladi.", category: "Oy", emoji: "🌕" },
-      { title: "Yulduzlar rang-barang", text: "Yulduzning rangi uning sirt haroratidan darak beradi. Ko‘kimtir yulduzlar odatda qizg‘ish yulduzlarga qaraganda issiqroq bo‘ladi.", category: "Yulduzlar", emoji: "✨" },
-      { title: "Marsdagi eng ulkan vulqon", text: "Olympus Mons — Marsdagi ulkan so‘ngan vulqon. Uning balandligi qariyb 22 kilometr bo‘lib, Quyosh tizimidagi eng baland vulqonlardan biri hisoblanadi.", category: "Mars", emoji: "🔴" },
-      { title: "Kosmosda tovush tarqalmaydi", text: "Ochiq kosmosda tovush to‘lqinlarini uzatadigan havo yo‘q. Shu sababli astronavtlar bir-biri bilan radio aloqa orqali gaplashadi.", category: "Fazo", emoji: "🌌" },
-      { title: "Koinot kengayishda davom etadi", text: "Uzoq galaktikalar bizdan uzoqlashayotgandek ko‘rinadi, chunki koinotning o‘zi kengaymoqda. Buni astronomlar galaktikalardan kelayotgan yorug‘likni o‘rganib aniqlashadi.", category: "Galaktikalar", emoji: "🌠" }
+      { title: "Quyosh nuri — qadimiy xabar", text: "Quyosh nuri Yerga taxminan 8 daqiqada yetib keladi. Shu sabab maxsus himoyalangan asboblar bilan kuzatilgan Quyoshning ko‘rinishi ham bir necha daqiqa oldingi holatidir. Quyoshga oddiy ko‘z bilan qarash xavfli.", category: "Quyosh", emoji: "☀️", enTitle: "Sunlight is an old message", enText: "Sunlight takes about 8 minutes to reach Earth. Even a protected observation shows the Sun as it was minutes ago. Never look at the Sun with the naked eye.", enCategory: "The Sun" },
+      { title: "Venerada kun juda uzun", text: "Venera o‘z o‘qi atrofida shu qadar sekin aylanadiki, uning bir kuni sayyoraning Quyosh atrofida bir marta aylanishidan ham uzunroq.", category: "Sayyoralar", emoji: "🪐", enTitle: "A very long day on Venus", enText: "Venus rotates so slowly that one rotation takes longer than one trip around the Sun.", enCategory: "Planets" },
+      { title: "Saturn suvda suzarmidi?", text: "Saturnning o‘rtacha zichligi suvnikidan past. Yetarlicha ulkan okean bo‘lganida, nazariy jihatdan suzishi mumkin edi — albatta, bunday okean amalda mavjud emas.", category: "Sayyoralar", emoji: "🪐", enTitle: "Could Saturn float?", enText: "Saturn's average density is lower than water's. In a hypothetical ocean large enough, it could float—though no such ocean exists.", enCategory: "Planets" },
+      { title: "Oy har yili uzoqlashadi", text: "Oy Yerdan yiliga qariyb 3,8 santimetr uzoqlashmoqda. Bu masofa lazer bilan o‘lchanadi: Apollo missiyalari qoldirgan maxsus qaytargichlarga nur yuboriladi.", category: "Oy", emoji: "🌕", enTitle: "The Moon is drifting away", enText: "The Moon moves about 3.8 centimetres farther from Earth each year. Scientists measure this with lasers bounced off reflectors left by Apollo missions.", enCategory: "The Moon" },
+      { title: "Yulduzlar rang-barang", text: "Yulduzning rangi uning sirt haroratidan darak beradi. Ko‘kimtir yulduzlar odatda qizg‘ish yulduzlarga qaraganda issiqroq bo‘ladi.", category: "Yulduzlar", emoji: "✨", enTitle: "Stars come in different colours", enText: "A star's colour reveals its surface temperature. Blue-white stars are generally hotter than red stars.", enCategory: "Stars" },
+      { title: "Marsdagi eng ulkan vulqon", text: "Olympus Mons — Marsdagi ulkan so‘ngan vulqon. Uning balandligi qariyb 22 kilometr bo‘lib, Quyosh tizimidagi eng baland vulqonlardan biri hisoblanadi.", category: "Mars", emoji: "🔴", enTitle: "Mars has a giant volcano", enText: "Olympus Mons is a huge shield volcano on Mars, rising about 22 kilometres and ranking among the tallest volcanoes in the solar system.", enCategory: "Mars" },
+      { title: "Kosmosda tovush tarqalmaydi", text: "Ochiq kosmosda tovush to‘lqinlarini uzatadigan havo yo‘q. Shu sababli astronavtlar bir-biri bilan radio aloqa orqali gaplashadi.", category: "Fazo", emoji: "🌌", enTitle: "Sound does not travel through space", enText: "Open space has no air to carry sound waves, so astronauts communicate with each other by radio.", enCategory: "Space" },
+      { title: "Koinot kengayishda davom etadi", text: "Uzoq galaktikalar bizdan uzoqlashayotgandek ko‘rinadi, chunki koinotning o‘zi kengaymoqda. Buni astronomlar galaktikalardan kelayotgan yorug‘likni o‘rganib aniqlashadi.", category: "Galaktikalar", emoji: "🌠", enTitle: "The universe keeps expanding", enText: "Distant galaxies appear to move away because space itself is expanding. Astronomers study the light from galaxies to observe this.", enCategory: "Galaxies" }
+    ];
+    const motivations = [
+      { uz: "Bugun o‘rgangan kichik narsang ertangi katta imkoniyatga aylanadi.", en: "What you learn today can become tomorrow's big opportunity." },
+      { uz: "Mukammallikni kutma — boshlagin, keyin har kuni yaxshilan.", en: "Don't wait for perfect. Start, then get better every day." },
+      { uz: "Maqsadga tezlik emas, izchil qadamlar yetkazadi.", en: "Consistency, not speed, is what gets you to your goal." },
+      { uz: "O‘zingga kiritgan bilim — eng uzoq xizmat qiladigan sarmoya.", en: "Knowledge invested in yourself is an investment that lasts." },
+      { uz: "Har bir mutaxassis bir paytlar yangi boshlovchi bo‘lgan.", en: "Every expert was once a beginner." },
+      { uz: "Bugungi mehnating ertangi imkoniyatlaringni yaratadi.", en: "The effort you make today creates your opportunities tomorrow." }
     ];
 
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const factTitle = document.getElementById("space-title");
     const factText = document.getElementById("space-fact");
     const factCategory = document.getElementById("space-category");
     const factEmoji = document.getElementById("space-emoji");
     const refreshFactButton = document.getElementById("fact-refresh");
-    const storageKey = "islombek-last-space-fact";
-    let previousFact = "";
+    const factStorageKey = "islombek-last-space-fact-index";
+    let previousFactIndex = -1;
 
     function showRandomFact() {
-      const availableFacts = spaceFacts.filter((fact) => fact.title !== previousFact);
-      const fact = availableFacts[Math.floor(Math.random() * availableFacts.length)];
-      previousFact = fact.title;
-      factTitle.textContent = fact.title;
-      factText.textContent = fact.text;
-      factCategory.textContent = fact.category;
+      const availableIndexes = spaceFacts.map((_, index) => index).filter((index) => index !== previousFactIndex);
+      previousFactIndex = availableIndexes[Math.floor(Math.random() * availableIndexes.length)];
+      const fact = spaceFacts[previousFactIndex];
+      factTitle.textContent = currentLanguage === "en" ? fact.enTitle : fact.title;
+      factText.textContent = currentLanguage === "en" ? fact.enText : fact.text;
+      factCategory.textContent = currentLanguage === "en" ? fact.enCategory : fact.category;
       factEmoji.textContent = fact.emoji;
 
       try {
-        localStorage.setItem(storageKey, fact.title);
+        localStorage.setItem(factStorageKey, String(previousFactIndex));
       } catch (error) {
         // The random fact still works when browser storage is unavailable.
       }
     }
 
     try {
-      previousFact = localStorage.getItem(storageKey) || "";
+      const savedFactIndex = Number(localStorage.getItem(factStorageKey));
+      if (Number.isInteger(savedFactIndex) && savedFactIndex >= 0 && savedFactIndex < spaceFacts.length) {
+        previousFactIndex = savedFactIndex;
+      }
     } catch (error) {
       // Each page load still selects a random fact if browser storage is unavailable.
     }
 
     refreshFactButton.addEventListener("click", showRandomFact);
-    showRandomFact();
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motivationText = document.getElementById("motivation-text");
+    const motivationDots = document.getElementById("motivation-dots");
+    const motivationCount = document.getElementById("motivation-count");
+    let motivationIndex = Math.floor(Date.now() / 86400000) % motivations.length;
+
+    motivations.forEach((_, index) => {
+      const dot = document.createElement("span");
+      dot.className = "motivation-dot";
+      dot.dataset.index = String(index);
+      motivationDots.append(dot);
+    });
+
+    function showMotivation(animate) {
+      const applyQuote = () => {
+        const quote = motivations[motivationIndex];
+        motivationText.textContent = currentLanguage === "en" ? quote.en : quote.uz;
+        motivationCount.textContent = `${String(motivationIndex + 1).padStart(2, "0")} / ${String(motivations.length).padStart(2, "0")}`;
+        motivationDots.querySelectorAll(".motivation-dot").forEach((dot, index) => {
+          dot.classList.toggle("active", index === motivationIndex);
+        });
+        motivationText.classList.remove("is-changing");
+      };
+
+      if (animate && !prefersReducedMotion) {
+        motivationText.classList.add("is-changing");
+        window.setTimeout(applyQuote, 300);
+      } else {
+        applyQuote();
+      }
+    }
+
+    showMotivation(false);
+    if (!prefersReducedMotion) {
+      window.setInterval(() => {
+        motivationIndex = (motivationIndex + 1) % motivations.length;
+        showMotivation(true);
+      }, 7000);
+    }
+
+    const contactMethods = [
+      { name: "Instagram", detail: "@i.xabibullayew", icon: "◎", href: "https://www.instagram.com/i.xabibullayew/", external: true },
+      { name: "Telegram", detail: "@xabibullayev0101", icon: "➤", href: "https://t.me/xabibullayev0101", external: true },
+      { name: "Email", detail: "xabibullayevislom618@gmail.com", icon: "✉", href: "mailto:xabibullayevislom618@gmail.com", external: false }
+    ];
+    const contactSlide = document.getElementById("contact-slide");
+    const contactIcon = document.getElementById("contact-icon");
+    const contactName = document.getElementById("contact-name");
+    const contactDetail = document.getElementById("contact-detail");
+    const contactDots = document.getElementById("contact-dots");
+    const contactSlider = document.querySelector(".contact-slider");
+    let contactIndex = 0;
+    let contactTimer;
+
+    contactMethods.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "contact-dot";
+      dot.setAttribute("aria-label", `Contact ${index + 1}`);
+      dot.addEventListener("click", () => {
+        contactIndex = index;
+        showContactSlide(true);
+        restartContactTimer();
+      });
+      contactDots.append(dot);
+    });
+
+    function showContactSlide(animate) {
+      const applySlide = () => {
+        const method = contactMethods[contactIndex];
+        contactSlide.href = method.href;
+        contactSlide.target = method.external ? "_blank" : "";
+        contactSlide.rel = method.external ? "noopener noreferrer" : "";
+        contactSlide.setAttribute("aria-label", currentLanguage === "en" ? `Open ${method.name}` : `${method.name} orqali bog‘lanish`);
+        contactIcon.textContent = method.icon;
+        contactName.textContent = method.name;
+        contactDetail.textContent = method.detail;
+        contactDots.querySelectorAll(".contact-dot").forEach((dot, index) => {
+          dot.classList.toggle("active", index === contactIndex);
+          dot.setAttribute("aria-pressed", String(index === contactIndex));
+        });
+        contactSlide.classList.remove("is-changing");
+      };
+
+      if (animate) {
+        contactSlide.classList.add("is-changing");
+        window.setTimeout(applySlide, 240);
+      } else {
+        applySlide();
+      }
+    }
+
+    function restartContactTimer() {
+      window.clearInterval(contactTimer);
+      if (!prefersReducedMotion) {
+        contactTimer = window.setInterval(() => {
+          contactIndex = (contactIndex + 1) % contactMethods.length;
+          showContactSlide(true);
+        }, 6000);
+      }
+    }
+
+    contactSlider.addEventListener("mouseenter", () => window.clearInterval(contactTimer));
+    contactSlider.addEventListener("mouseleave", restartContactTimer);
+    contactSlider.addEventListener("focusin", () => window.clearInterval(contactTimer));
+    contactSlider.addEventListener("focusout", (event) => {
+      if (!contactSlider.contains(event.relatedTarget)) restartContactTimer();
+    });
+
+    document.getElementById("contact-prev").addEventListener("click", () => {
+      contactIndex = (contactIndex + contactMethods.length - 1) % contactMethods.length;
+      showContactSlide(true);
+      restartContactTimer();
+    });
+    document.getElementById("contact-next").addEventListener("click", () => {
+      contactIndex = (contactIndex + 1) % contactMethods.length;
+      showContactSlide(true);
+      restartContactTimer();
+    });
+
+    const terminalForm = document.getElementById("terminal-form");
+    const terminalInput = document.getElementById("terminal-input");
+    const terminalOutput = document.getElementById("terminal-output");
+    const originalLocalizedText = new Map(Array.from(document.querySelectorAll("[data-i18n]"), (element) => [element, element.textContent]));
+    const originalLocalizedPlaceholders = new Map(Array.from(document.querySelectorAll("[data-i18n-placeholder]"), (element) => [element, element.placeholder]));
+    const originalLocalizedAria = new Map(Array.from(document.querySelectorAll("[data-i18n-aria]"), (element) => [element, element.getAttribute("aria-label")]));
+    const terminalCopy = {
+      uz: {
+        help: "Mavjud buyruqlar: help, about, skills, contact, clear",
+        about: "Men Islombek Xabibullayevman — Jizzaxdan 17 yoshli 11-sinf o‘quvchisiman.",
+        skills: "Ingliz tili: CEFR B2, IELTS 6.5 (shaxsiy progress: 90%). IT o‘rganish progressi: 15%.",
+        contact: "Instagram: @i.xabibullayew · Telegram: @xabibullayev0101 · Email: xabibullayevislom618@gmail.com",
+        unknown: "Buyruq topilmadi. Buyruqlar ro‘yxati uchun help yozing.",
+        welcome: "Portfolio terminaliga xush kelibsiz. Buyruqlar ro‘yxati uchun help yozing."
+      },
+      en: {
+        help: "Available commands: help, about, skills, contact, clear",
+        about: "I am Islombek Xabibullayev — a 17-year-old 11th-grade student from Jizzakh.",
+        skills: "English: CEFR B2, IELTS 6.5 (self-assessed progress: 90%). IT learning progress: 15%.",
+        contact: "Instagram: @i.xabibullayew · Telegram: @xabibullayev0101 · Email: xabibullayevislom618@gmail.com",
+        unknown: "Command not found. Type help to see available commands.",
+        welcome: "Welcome to the portfolio terminal. Type help to see available commands."
+      }
+    };
+
+    function addTerminalLine(text, type) {
+      const line = document.createElement("p");
+      line.className = `terminal-line ${type}`;
+      line.textContent = text;
+      terminalOutput.append(line);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    terminalForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const command = terminalInput.value.trim().toLowerCase();
+      if (!command) return;
+      addTerminalLine(`❯ ${command}`, "command");
+      terminalInput.value = "";
+
+      if (command === "clear") {
+        terminalOutput.replaceChildren();
+        return;
+      }
+
+      const response = terminalCopy[currentLanguage][command];
+      addTerminalLine(response || terminalCopy[currentLanguage].unknown, response ? "system" : "error");
+    });
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const translation = translations[language] && translations[language][element.dataset.i18n];
+        element.textContent = translation || originalLocalizedText.get(element);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        const translation = translations[language] && translations[language][element.dataset.i18nPlaceholder];
+        element.placeholder = translation || originalLocalizedPlaceholders.get(element);
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        const translation = translations[language] && translations[language][element.dataset.i18nAria];
+        element.setAttribute("aria-label", translation || originalLocalizedAria.get(element));
+      });
+      document.querySelectorAll("[data-language]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+      document.getElementById("terminal-input").setAttribute("aria-label", language === "en" ? "Terminal command" : "Terminal buyrug‘i");
+      const languageText = translations[language] || {};
+      document.getElementById("contact-prev").setAttribute("aria-label", languageText["contact.prev"] || "Oldingi aloqa usuli");
+      document.getElementById("contact-next").setAttribute("aria-label", languageText["contact.next"] || "Keyingi aloqa usuli");
+      document.getElementById("contact-dots").setAttribute("aria-label", languageText["contact.slides"] || "Aloqa slaydlari");
+      document.querySelectorAll(".contact-dot").forEach((dot, index) => {
+        dot.setAttribute("aria-label", language === "en" ? `Contact slide ${index + 1}` : `${index + 1}-aloqa slaydi`);
+      });
+      showMotivation(false);
+      showRandomFact();
+      showContactSlide(false);
+      terminalOutput.replaceChildren();
+      addTerminalLine(terminalCopy[currentLanguage].welcome, "system");
+    }
+
+    document.querySelectorAll("[data-language]").forEach((button) => {
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.language);
+        try {
+          localStorage.setItem("islombek-language", button.dataset.language);
+        } catch (error) {
+          // Language switching works even when browser storage is unavailable.
+        }
+      });
+    });
+
+    try {
+      const savedLanguage = localStorage.getItem("islombek-language");
+      if (savedLanguage === "en") currentLanguage = "en";
+    } catch (error) {
+      // The page defaults to Uzbek when browser storage is unavailable.
+    }
+    setLanguage(currentLanguage);
+    showContactSlide(false);
+    restartContactTimer();
 
     if (!prefersReducedMotion) {
       const canvas = document.getElementById("code-rain");
