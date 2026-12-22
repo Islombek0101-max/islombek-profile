@@ -64,7 +64,9 @@
     .hero-content { max-width: 760px; justify-self: end; text-align: right; }
     .hero-content > .eyebrow { justify-content: flex-end; }
     .identity-heading { max-width: none; min-height: 1.28em; margin: 22px 0 16px; font-size: clamp(42px, 7vw, 86px); line-height: 1.2; letter-spacing: -.075em; }
-    .identity-word { position: relative; display: inline-block; background: linear-gradient(105deg, #a5f3fc, #8b7bff 45%, #e9d5ff 70%, #a5f3fc); background-size: 240% 100%; background-clip: text; color: transparent; -webkit-background-clip: text; filter: drop-shadow(0 0 24px rgba(139,123,255,.24)); animation: name-shine 6s ease-in-out infinite; transition: opacity .22s ease, transform .22s ease, filter .22s ease; transform-origin: center bottom; } .identity-word.is-leaving { opacity: 0; transform: translateY(12px) rotateX(16deg); filter: blur(7px); } .identity-word.is-entering { animation: name-reveal .46s cubic-bezier(.2,.8,.2,1) both, name-shine 6s ease-in-out infinite; }
+    .identity-word { position: relative; display: inline-block; background: linear-gradient(105deg, #a5f3fc, #8b7bff 45%, #e9d5ff 70%, #a5f3fc); background-size: 240% 100%; background-clip: text; color: transparent; -webkit-background-clip: text; filter: drop-shadow(0 0 24px rgba(139,123,255,.24)); animation: name-shine 6s ease-in-out infinite; transition: opacity .22s ease, transform .22s ease, filter .22s ease; transform-origin: center bottom; }
+    .identity-word.is-leaving { opacity: 0; transform: translateY(12px) rotateX(16deg); filter: blur(7px); }
+    .identity-word.is-entering { animation: identity-name-enter .46s cubic-bezier(.2,.8,.2,1) both, name-shine 6s ease-in-out infinite; }
     .identity-word::before, .identity-word::after { position: absolute; inset: 0; content: attr(data-text); opacity: 0; pointer-events: none; -webkit-text-fill-color: currentColor; }
     .identity-word::before { color: #67e8f9; animation: name-glitch-cyan 7s steps(1,end) 1.4s infinite; }
     .identity-word::after { color: #c084fc; animation: name-glitch-violet 7s steps(1,end) 1.4s infinite; }
@@ -189,7 +191,7 @@
     @keyframes float-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes orbit-float { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
     @keyframes glow { from { transform: scale(.92); opacity: .65; } to { transform: scale(1.08); opacity: 1; } }
-    @keyframes name-reveal { from { opacity: 0; transform: translateY(22px) scale(.96); filter: blur(12px); } to { opacity: 1; transform: translateY(0) scale(1); filter: drop-shadow(0 0 24px rgba(139,123,255,.24)); } }
+    @keyframes identity-name-enter { from { opacity: 0; transform: translateY(15px) rotateX(-16deg); filter: blur(7px); } to { opacity: 1; transform: translateY(0) rotateX(0); filter: drop-shadow(0 0 24px rgba(139,123,255,.24)); } }
     @keyframes name-shine { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
     @keyframes name-glitch-cyan { 0%, 91%, 95%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(0 100% 0 0); } 92% { opacity: .8; transform: translate(5px,-2px); clip-path: inset(14% 0 68% 0); } 93% { opacity: .55; transform: translate(-3px,1px); clip-path: inset(55% 0 28% 0); } 94% { opacity: .7; transform: translate(3px,0); clip-path: inset(82% 0 7% 0); } }
     @keyframes name-glitch-violet { 0%, 91%, 95%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(0 100% 0 0); } 92% { opacity: .65; transform: translate(-4px,2px); clip-path: inset(62% 0 19% 0); } 93% { opacity: .8; transform: translate(3px,-1px); clip-path: inset(9% 0 76% 0); } 94% { opacity: .5; transform: translate(-2px,0); clip-path: inset(40% 0 46% 0); } }
@@ -503,6 +505,30 @@
     .achievement-card { border-top: 1px solid rgba(232, 121, 249, .4); }
     .achievement-card .info-icon { background: rgba(217, 70, 239, .12); }
     .score { color: #67e8f9; font: 800 9px ui-monospace, Consolas, monospace; letter-spacing: .1em; }
+    .goal-roadmap { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: clamp(26px, 5vw, 74px); }
+    .goal-timeline { position: relative; display: grid; gap: 24px; margin: 0; padding: 8px 0 8px 52px; list-style: none; }
+    .goal-timeline::before { position: absolute; top: 28px; bottom: 28px; left: 20px; width: 2px; background: linear-gradient(180deg, rgba(217,70,239,.8), rgba(103,232,249,.22)); content: ""; }
+    .goal-step { position: relative; opacity: .48; transform: translateX(-4px) scale(.985); transition: opacity .4s ease, transform .4s ease; scroll-margin-top: 110px; }
+    .goal-step.is-active { opacity: 1; transform: none; }
+    .goal-step-marker { position: absolute; z-index: 1; top: 50%; left: -52px; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(167,139,250,.34); border-radius: 50%; background: #090b19; color: #a9a5c0; font: 800 11px ui-monospace, Consolas, monospace; transform: translateY(-50%); transition: color .35s ease, background .35s ease, border-color .35s ease, box-shadow .35s ease; }
+    .goal-step.is-active .goal-step-marker { border-color: #e879f9; background: #7e22ce; color: #fff; box-shadow: 0 0 0 7px rgba(217,70,239,.12), 0 0 24px rgba(217,70,239,.55); }
+    .goal-step-card { min-height: 190px; padding: 22px; border-color: rgba(168,85,247,.26); background: linear-gradient(145deg, rgba(14,12,32,.92), rgba(7,10,23,.9)); }
+    .goal-step.is-active .goal-step-card { border-color: rgba(232,121,249,.68); background: radial-gradient(circle at 90% 8%, rgba(147,51,234,.18), transparent 56%), linear-gradient(145deg, rgba(20,14,42,.96), rgba(7,10,23,.95)); box-shadow: 0 0 0 1px rgba(217,70,239,.1), 0 18px 48px rgba(74,29,115,.22); }
+    .goal-step-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .goal-step-number { color: #a9a5c0; font: 800 9px ui-monospace, Consolas, monospace; letter-spacing: .1em; }
+    .goal-step.is-active .goal-step-number { color: #67e8f9; }
+    .goal-step-card h3 { margin-top: 17px; }
+    .goal-detail { position: sticky; top: 108px; min-height: 370px; overflow: hidden; padding: clamp(25px, 4vw, 42px); border: 1px solid rgba(184,93,245,.36); border-radius: 12px; background: radial-gradient(ellipse at 90% 5%, rgba(147,51,234,.2), transparent 48%), linear-gradient(145deg, rgba(14,12,34,.97), rgba(5,8,21,.96)); box-shadow: inset 0 1px rgba(255,255,255,.035), 0 20px 55px rgba(0,0,0,.28); }
+    .goal-detail::before { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: linear-gradient(180deg, #e879f9, #67e8f9 72%, transparent); content: ""; }
+    .goal-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #f0abfc; font: 800 10px ui-monospace, Consolas, monospace; letter-spacing: .12em; }
+    .goal-detail-index { color: #67e8f9; white-space: nowrap; }
+    .goal-detail h3 { margin: 24px 0 26px; color: #f5edff; font-size: clamp(23px, 3vw, 34px); letter-spacing: -.045em; line-height: 1.18; }
+    .goal-detail-content { transition: opacity .18s ease, transform .18s ease; }
+    .goal-detail-content.is-changing { opacity: .28; transform: translateY(6px); }
+    .goal-detail-block + .goal-detail-block { margin-top: 21px; padding-top: 19px; border-top: 1px solid rgba(192,132,252,.16); }
+    .goal-detail-block > span { display: block; margin-bottom: 8px; color: #67e8f9; font: 800 9px ui-monospace, Consolas, monospace; letter-spacing: .13em; }
+    .goal-detail-block p { margin: 0; color: #a9a5c0; font-size: 14px; line-height: 1.8; }
+    .goal-detail-benefit { padding: 16px 17px; border: 1px solid rgba(217,70,239,.17); border-radius: 9px; background: rgba(217,70,239,.055); }
     .skill-panel {
       position: relative;
       border-color: rgba(168, 85, 247, .3);
@@ -548,6 +574,8 @@
       .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .stat { align-items: flex-start; flex-direction: column; gap: 9px; padding: 13px; }
       section { padding: 56px 0; }
+      .goal-roadmap { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .goal-detail { position: relative; top: auto; min-height: 0; }
     }
     @media (max-width: 460px) {
       .wrap { width: calc(100% - 28px); }
@@ -566,6 +594,11 @@
       .motivation-card blockquote { min-height: 62px; font-size: 14px; }
       .stats { grid-template-columns: 1fr; }
       .stat { align-items: center; flex-direction: row; }
+      .goal-timeline { gap: 16px; padding-left: 46px; }
+      .goal-step-marker { left: -46px; width: 38px; height: 38px; }
+      .goal-step-card { min-height: 0; padding: 18px; }
+      .goal-detail { padding: 22px; }
+      .goal-detail h3 { margin: 19px 0 22px; font-size: 25px; }
       .cards, .experiment-grid { grid-template-columns: 1fr; }
       .skills-dashboard { grid-template-columns: 1fr; }
       .about-grid, .space-feature { grid-template-columns: 1fr; }
@@ -823,24 +856,49 @@
         <div class="section-heading">
           <span class="eyebrow" data-i18n="goals.eyebrow">Oldimga qo‘ygan marralar</span>
           <h2 data-i18n="goals.title">Kelajakdagi maqsadlarim.</h2>
-          <p data-i18n="goals.intro">Qiziqishlarimni amaliy bilim va mazmunli loyihalarga aylantirishni xohlayman.</p>
+          <p data-i18n="goals.intro">Pastga aylantiring: har bir bosqich tanlanganda uning foydasi va nima uchun kerakligi yon tomonda ko‘rinadi.</p>
         </div>
-        <div class="cards">
-          <article class="info-card goal-card">
-            <div class="info-icon" aria-hidden="true">🚚</div>
-            <h3 data-i18n="goals.logistics">Logistika sohasini o‘rganish</h3>
-            <p data-i18n="goals.logisticsText">Logistika bo‘yicha chuqur bilim olib, sohada malakali mutaxassis bo‘lish.</p>
-          </article>
-          <article class="info-card goal-card">
-            <div class="info-icon" aria-hidden="true">🌿</div>
-            <h3 data-i18n="goals.it">IT bilimlarimni rivojlantirish</h3>
-            <p data-i18n="goals.itText">Yangi texnologiyalarni o‘rganib, bilimlarimni amaliy loyihalarda sinab ko‘rish.</p>
-          </article>
-          <article class="info-card goal-card">
-            <div class="info-icon" aria-hidden="true">📚</div>
-            <h3 data-i18n="goals.learning">Bilimimni kengaytirish</h3>
-            <p data-i18n="goals.learningText">Ingliz tilini rivojlantirib, yangi tajriba va imkoniyatlar sari intilish.</p>
-          </article>
+        <div class="goal-roadmap">
+          <ol class="goal-timeline" id="goal-timeline" aria-label="Kelajakdagi maqsadlar" data-i18n-aria="goals.timelineLabel">
+            <li class="goal-step is-active" data-goal-step="logistics" data-goal-index="1" aria-current="step">
+              <span class="goal-step-marker" aria-hidden="true">01</span>
+              <article class="info-card goal-step-card">
+                <div class="goal-step-top"><div class="info-icon" aria-hidden="true">🚚</div><span class="goal-step-number">01 / 03</span></div>
+                <h3 data-i18n="goals.logistics">Logistika sohasini o‘rganish</h3>
+                <p data-i18n="goals.logisticsText">Logistika bo‘yicha chuqur bilim olib, sohada malakali mutaxassis bo‘lish.</p>
+              </article>
+            </li>
+            <li class="goal-step" data-goal-step="it" data-goal-index="2">
+              <span class="goal-step-marker" aria-hidden="true">02</span>
+              <article class="info-card goal-step-card">
+                <div class="goal-step-top"><div class="info-icon" aria-hidden="true">⌘</div><span class="goal-step-number">02 / 03</span></div>
+                <h3 data-i18n="goals.it">IT bilimlarimni rivojlantirish</h3>
+                <p data-i18n="goals.itText">Yangi texnologiyalarni o‘rganib, bilimlarimni amaliy loyihalarda sinab ko‘rish.</p>
+              </article>
+            </li>
+            <li class="goal-step" data-goal-step="learning" data-goal-index="3">
+              <span class="goal-step-marker" aria-hidden="true">03</span>
+              <article class="info-card goal-step-card">
+                <div class="goal-step-top"><div class="info-icon" aria-hidden="true">📚</div><span class="goal-step-number">03 / 03</span></div>
+                <h3 data-i18n="goals.learning">Bilimimni kengaytirish</h3>
+                <p data-i18n="goals.learningText">Ingliz tilini rivojlantirib, yangi tajriba va imkoniyatlar sari intilish.</p>
+              </article>
+            </li>
+          </ol>
+          <aside class="goal-detail" aria-label="Maqsadning foydasi va ahamiyati" data-i18n-aria="goals.detailLabel">
+            <div class="goal-detail-heading"><span data-i18n="goals.detailEyebrow">MAQSAD YO‘LI</span><span class="goal-detail-index" id="goal-detail-index">01 / 03</span></div>
+            <h3 id="goal-detail-title">Logistika sohasini o‘rganish</h3>
+            <div class="goal-detail-content" id="goal-detail-content" aria-live="polite">
+              <div class="goal-detail-block">
+                <span data-i18n="goals.whyLabel">NEGA BU MUHIM?</span>
+                <p id="goal-detail-why">Mahsulotlarni kerakli joyga va kerakli vaqtda yetkazish savdo hamda ishlab chiqarishning muhim qismidir.</p>
+              </div>
+              <div class="goal-detail-block goal-detail-benefit">
+                <span data-i18n="goals.benefitLabel">SENGA FOYDASI</span>
+                <p id="goal-detail-benefit">Rejalashtirish, vaqt va resurslarni boshqarish hamda ta’minot zanjiridagi muammolarni hal qilishni o‘rganasan.</p>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -949,7 +1007,7 @@
         "status.inProgress": "In progress", "status.learning": "Learning", "status.developing": "Developing", "status.goal": "Goal",
         "achievements.eyebrow": "Achievements", "achievements.title": "Results built through effort.", "achievements.intro": "My language results reflect my commitment to learning and regular practice.", "achievements.cefrText": "I have earned a CEFR B2 English certificate.", "achievements.cefrLabel": "INDEPENDENT USER", "achievements.ieltsText": "I achieved an overall IELTS score of 6.5.", "achievements.ieltsLabel": "IELTS RESULT", "achievements.growth": "Continuous growth", "achievements.growthText": "I keep learning new skills and working toward my goals.", "achievements.growthLabel": "MORE MILESTONES AHEAD",
         "interests.eyebrow": "In my free time", "interests.title": "Things that inspire me.", "interests.intro": "My interests help me unwind and broaden my perspective.", "interests.football": "Playing football", "interests.footballText": "Football gives me movement, teamwork, and the joy of being on the pitch.", "interests.music": "Listening to music", "interests.musicText": "Music lifts my mood and helps me relax.", "interests.space": "Exploring space", "interests.spaceText": "I am curious about planets, stars, and the mysteries of the universe.",
-        "goals.eyebrow": "Milestones I am aiming for", "goals.title": "My future goals.", "goals.intro": "I want to turn my interests into practical knowledge and meaningful projects.", "goals.logistics": "Learning about logistics", "goals.logisticsText": "Build strong knowledge of logistics and become a skilled professional.", "goals.it": "Growing my IT knowledge", "goals.itText": "Learn new technologies and apply my knowledge in practical projects.", "goals.learning": "Expanding my knowledge", "goals.learningText": "Improve my English and pursue new experiences and opportunities.",
+        "goals.eyebrow": "Milestones I am aiming for", "goals.title": "My future goals.", "goals.intro": "Scroll through each goal to see its benefits and why it matters.", "goals.timelineLabel": "Future goals", "goals.detailLabel": "Why these goals matter", "goals.detailEyebrow": "MY ROADMAP", "goals.whyLabel": "WHY IT MATTERS", "goals.benefitLabel": "HOW IT HELPS YOU", "goals.logistics": "Learning about logistics", "goals.logisticsText": "Build strong knowledge of logistics and become a skilled professional.", "goals.it": "Growing my IT knowledge", "goals.itText": "Learn new technologies and apply my knowledge in practical projects.", "goals.learning": "Expanding my knowledge", "goals.learningText": "Improve my English and pursue new experiences and opportunities.",
         "space.eyebrow": "Space journal", "space.title": "Space: a universe of discovery.", "space.intro": "Discover a new space fact each visit, then try simple, safe activities at home.", "space.another": "Another fact ↻", "space.experimentMoon": "Track the Moon's phases", "space.experimentMoonText": "For a month, observe the Moon at the same time each day and sketch its shape. Its appearance changes, but the Moon itself does not disappear.", "space.experimentCrater": "How do craters form?", "space.experimentCraterText": "Spread flour on a tray and dust it with cocoa. Drop a small soft ball from different heights and compare the marks. Keep it away from your eyes.", "space.experimentScale": "Model the solar system", "space.experimentScaleText": "Imagine the Sun as a 10 cm circle and place the planets according to their distances. You will see how far apart they really are.",
         "terminal.eyebrow": "Interactive terminal", "terminal.title": "Explore the page with commands.", "terminal.welcome": "Welcome to the portfolio terminal. Type help to see available commands.", "terminal.placeholder": "Enter a command (help)", "terminal.examples": "Try:",
         "contact.mottoLabel": "Looking ahead", "contact.motto": "Every big goal begins with knowledge and determination.", "contact.eyebrow": "Contact", "contact.title": "Have something in mind?", "contact.intro": "Reach out through the links below for collaboration, questions, or just a friendly chat.", "contact.prev": "Previous contact method", "contact.next": "Next contact method", "contact.links": "Contact links", "contact.slides": "Contact slides",
@@ -975,7 +1033,85 @@
       { uz: "Bugungi mehnating ertangi imkoniyatlaringni yaratadi.", en: "The effort you make today creates your opportunities tomorrow." }
     ];
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; const identityWord = document.getElementById("identity-word"); const identityNames = ["Islombek", "Xabibullayev"]; let identityNameIndex = 0; if (prefersReducedMotion) { identityWord.textContent = "Islombek Xabibullayev"; identityWord.dataset.text = identityWord.textContent; } else { window.setInterval(() => { identityWord.classList.add("is-leaving"); window.setTimeout(() => { identityNameIndex = (identityNameIndex + 1) % identityNames.length; identityWord.textContent = identityNames[identityNameIndex]; identityWord.dataset.text = identityNames[identityNameIndex]; identityWord.classList.remove("is-leaving"); identityWord.classList.add("is-entering"); window.setTimeout(() => identityWord.classList.remove("is-entering"), 480); }, 220); }, 2800); }
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const identityWord = document.getElementById("identity-word");
+    const identityNames = ["Islombek", "Xabibullayev"];
+    let identityNameIndex = 0;
+    if (prefersReducedMotion) {
+      identityWord.textContent = "Islombek Xabibullayev";
+      identityWord.dataset.text = identityWord.textContent;
+    } else {
+      window.setInterval(() => {
+        identityWord.classList.add("is-leaving");
+        window.setTimeout(() => {
+          identityNameIndex = (identityNameIndex + 1) % identityNames.length;
+          identityWord.textContent = identityNames[identityNameIndex];
+          identityWord.dataset.text = identityNames[identityNameIndex];
+          identityWord.classList.remove("is-leaving");
+          identityWord.classList.add("is-entering");
+          window.setTimeout(() => identityWord.classList.remove("is-entering"), 480);
+        }, 220);
+      }, 2800);
+    }
+    const goalSteps = Array.from(document.querySelectorAll(".goal-step"));
+    const goalDetailContent = document.getElementById("goal-detail-content");
+    const goalExplanations = {
+      logistics: {
+        uz: { why: "Mahsulotlarni kerakli joyga va kerakli vaqtda yetkazish savdo hamda ishlab chiqarishning muhim qismidir.", benefit: "Rejalashtirish, vaqt va resurslarni boshqarish hamda ta’minot zanjiridagi muammolarni hal qilishni o‘rganasan." },
+        en: { why: "Getting goods to the right place at the right time is essential to trade and production.", benefit: "You will learn planning, time and resource management, and problem-solving across a supply chain." }
+      },
+      it: {
+        uz: { why: "Raqamli texnologiyalar ta’limdan tortib logistika va biznesgacha ko‘plab sohalarda ishlatiladi.", benefit: "IT savodxonligi muammolarni texnologiya yordamida hal qilish va foydali loyihalar yaratishga yordam beradi." },
+        en: { why: "Digital technology is used across many fields, from education to logistics and business.", benefit: "IT literacy helps you solve problems with technology and build useful projects." }
+      },
+      learning: {
+        uz: { why: "Ingliz tili va izchil o‘rganish yangi bilimlar, sifatli manbalar va xalqaro muloqotga yo‘l ochadi.", benefit: "CEFR B2 va IELTS 6.5 natijalaringni rivojlantirib, kelajakdagi o‘qish va kasbiy maqsadlarga tayyorlanasan." },
+        en: { why: "English and consistent learning open access to new knowledge, quality resources, and international communication.", benefit: "You can build on your CEFR B2 and IELTS 6.5 results and prepare for future study and career goals." }
+      }
+    };
+    let activeGoalId = "logistics";
+    let goalDetailUpdateTimer = 0;
+
+    function renderGoalDetails() {
+      window.clearTimeout(goalDetailUpdateTimer);
+      goalDetailContent.classList.add("is-changing");
+      goalDetailUpdateTimer = window.setTimeout(() => {
+        const activeStep = goalSteps.find((step) => step.dataset.goalStep === activeGoalId);
+        const explanation = goalExplanations[activeGoalId][currentLanguage];
+        document.getElementById("goal-detail-index").textContent = `${String(activeStep.dataset.goalIndex).padStart(2, "0")} / 03`;
+        document.getElementById("goal-detail-title").textContent = activeStep.querySelector("h3").textContent;
+        document.getElementById("goal-detail-why").textContent = explanation.why;
+        document.getElementById("goal-detail-benefit").textContent = explanation.benefit;
+        goalDetailContent.classList.remove("is-changing");
+      }, 140);
+    }
+
+    function setActiveGoal(goalId) {
+      if (goalId === activeGoalId) return;
+      activeGoalId = goalId;
+      goalSteps.forEach((step) => {
+        const isActive = step.dataset.goalStep === goalId;
+        step.classList.toggle("is-active", isActive);
+        if (isActive) step.setAttribute("aria-current", "step");
+        else step.removeAttribute("aria-current");
+      });
+      renderGoalDetails();
+    }
+
+    if ("IntersectionObserver" in window) {
+      const goalObserver = new IntersectionObserver((entries) => {
+        const visibleSteps = entries.filter((entry) => entry.isIntersecting);
+        if (visibleSteps.length === 0) return;
+        const targetY = window.innerHeight * 0.45;
+        visibleSteps.sort((a, b) => {
+          const centerA = a.boundingClientRect.top + a.boundingClientRect.height / 2;
+          const centerB = b.boundingClientRect.top + b.boundingClientRect.height / 2;
+          return Math.abs(centerA - targetY) - Math.abs(centerB - targetY);
+        });
+        setActiveGoal(visibleSteps[0].target.dataset.goalStep);
+      }, { rootMargin: "-35% 0px -40% 0px", threshold: 0 });
+      goalSteps.forEach((step) => goalObserver.observe(step));
+    }
     const factTitle = document.getElementById("space-title");
     const factText = document.getElementById("space-fact");
     const factCategory = document.getElementById("space-category");
@@ -1205,6 +1341,7 @@
       document.querySelectorAll(".contact-dot").forEach((dot, index) => {
         dot.setAttribute("aria-label", language === "en" ? `Contact slide ${index + 1}` : `${index + 1}-aloqa slaydi`);
       });
+      renderGoalDetails();
       showMotivation(false);
       showRandomFact();
       showContactSlide(false);
